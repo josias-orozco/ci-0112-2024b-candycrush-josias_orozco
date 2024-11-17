@@ -1,0 +1,57 @@
+  public void flagHorizontal(int originRow, int originColumn, String[][] level) {
+    // Verifica si hay un match horizontal.
+    if(originColumn <= this.columnsAux - 3) {
+      if (level[originRow][originColumn].equals(level[originRow][originColumn + 1]) && level[originRow][originColumn].equals(level[originRow][originColumn + 2])) {
+        // Marca las posiciones en el matchmatrix.
+        matchMatrix[originRow][originColumn] = 1;
+        matchMatrix[originRow][originColumn + 1] = 1;
+        matchMatrix[originRow][originColumn + 2] = 1;
+        //Se mueve a la siguiente posición horizontal.
+        flagMatches(originRow, originColumn + 1, level);
+      } else {
+        flagMatches(originRow, originColumn + 1, level);
+      }
+    }
+    // Si no hay match horizontal, verifica dicha posición verticalmente.
+    flagVertical(originRow, originColumn + 1, level);
+  }
+
+
+  public void flagVertical(int originRow, int originColumn, String[][] level) {
+    // Verifica si hay un match vertical.
+    if (originRow <= this.rowsAux - 3) {
+      if (level[originRow][originColumn].equals(level[originRow + 1][originColumn]) &&
+          level[originRow][originColumn].equals(level[originRow + 2][originColumn])) {
+        
+        // Marca las posiciones en el matchmatrix.
+        matchMatrix[originRow][originColumn] = 1;
+        matchMatrix[originRow + 1][originColumn] = 1;
+        matchMatrix[originRow + 2][originColumn] = 1;
+        
+        //Se mueve a la siguiente posición vertical.
+        flagMatches(originRow + 1, originColumn, level);
+      } else {
+        flagMatches(originRow + 1, originColumn, level);
+      }
+    }
+  }
+
+  private boolean movimientoValido(int origenX, int destinoY, int destinoX, int origenY){
+        int ball = matrizDePrueba[origenX][origenY];
+        int filas = matrizDePrueba.FILAS - 1;
+        if(matrizDePrueba[destinoX][filas] == 0) {
+          return true;
+        }
+        int nextBall = matrizDePrueba[destinoX][filas];
+        while(filas <= 1) {
+          if(matrizDePrueba[destinoX][filas - 1] == 0) {
+            if(ball == nextBall) {
+              return true;
+            } else {
+              nextBall = matrizDePrueba[destinoX][filas - 1];
+              filas--;
+            }
+          }
+        }
+        return false;
+   }
