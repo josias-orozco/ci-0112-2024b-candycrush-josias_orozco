@@ -176,7 +176,7 @@ public class LevelAnalyzer {
     for (int i = 0; i < this.rowsAux; i++) {
       for (int j = 0; j < this.columnsAux; j++) {
         if (matchMatrix[i][j] == 1) {
-          level[i][j] = "⚫";
+          level[i][j] = "--";
         }
       }
     }

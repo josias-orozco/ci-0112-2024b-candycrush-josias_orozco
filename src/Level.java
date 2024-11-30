@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Level {
   private int rows;
   private int columns;
-  private String[] candy = { "🔴","🟢" , "🔵", "🟠", "🟣"};
+  private String[] candy = { "R1", "R2", "R3", "R4", "R5", "R6"};
   private String[][] levelMap;
   private Random random;
   private MatchFinder finder;
@@ -27,7 +27,7 @@ public class Level {
     this.finder = new MatchFinder(rows, colums);
     random = new Random();
     fillCanvas();
-    fillCandy();
+    //fillCandy();
   }
 
   /**
@@ -56,7 +56,7 @@ public class Level {
       for (int i = 0; i < getRows(); i++) {
         for (int j = getRows() - 2; j >= 0; j--) {
           for (int k = 0; k < getColumns(); k++) {
-            if(levelMap[j + 1][k].equals("⚫")) {
+            if(levelMap[j + 1][k].equals("--")) {
               String aux = levelMap[j][k];
               levelMap[j][k] = levelMap[j + 1][k];
               levelMap[j + 1][k] = aux;
@@ -69,7 +69,7 @@ public class Level {
         while(hasTopMatches) {
           hasTopMatches = false;
           for (int l = 0; l < getColumns(); l++) {
-            if (levelMap[0][l].equals("⚫")) {
+            if (levelMap[0][l].equals("--")) {
               levelMap[0][l] = this.candy[random.nextInt(5)];
               
             }
@@ -108,16 +108,17 @@ public class Level {
   private void fillCanvas() {
     for (int i = 0; i < getRows(); i++) {
       for (int j = 0; j < getColumns(); j++) {
-        levelMap[i][j] = "⚫";
+        levelMap[i][j] = "--";
       }
     }
   }  
 
-  private void printMatrix() {
+  public void printMatrix() {
     for (int i = 0; i < getRows(); i++) {
       for (int j = 0; j < getColumns(); j++) {
-        System.out.print(levelMap[i][j]);
+        System.out.print(levelMap[i][j] + " ");
       }
+      System.out.println();
       System.out.println();
     }
   }
