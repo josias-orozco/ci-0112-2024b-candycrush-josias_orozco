@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 /**
  * Clase Level genera un objeto tipo Level que corresponde a
  * la matriz principal del juego CandyCrush.
@@ -9,9 +10,11 @@ import java.util.Random;
 public class Level {
   private int rows;
   private int columns;
-  private String[] candy = { "🔴", "🟠", "🔵", "🟢", "🟡"};
+  private String[] candy = { "🔴","🟢" , "🔵", "🟠", "🟣"};
   private String[][] levelMap;
   private Random random;
+  private MatchFinder finder;
+  private Scanner input = new Scanner(System.in);
   /**
    * Constructor de la clase Level.
    * @param rows Recibe la cantidad de filas de la matriz.
@@ -21,8 +24,10 @@ public class Level {
     this.rows = rows;
     this.columns = colums;
     this.levelMap = new String[rows][colums];
+    this.finder = new MatchFinder(rows, colums);
     random = new Random();
-    generateLevel();
+    fillCanvas();
+    fillCandy();
   }
 
   /**
@@ -45,45 +50,58 @@ public class Level {
    * Método generateLevel se encarga de llenar la matriz inicial
    * con caramelos.
    */
-  private void generateLevel() {
-    // Sube todas las posiciones que tengan un espacio abajo.
-    fillCanvas();
-    for (int i = 0; i < getRows(); i++) {
-      for (int j = getRows() - 2; j >= 0; j--) {
-        for (int k = 0; k < getColumns(); k++) {
-          if(levelMap[j + 1][k].equals("⚫")) {
-            String aux = levelMap[j][k];
-            levelMap[j][k] = levelMap[j + 1][k];
-            levelMap[j + 1][k] = aux;
+  private void  fillCandy() {
+    while (true) {
+      // Sube todas las posiciones que tengan un espacio abajo.
+      for (int i = 0; i < getRows(); i++) {
+        for (int j = getRows() - 2; j >= 0; j--) {
+          for (int k = 0; k < getColumns(); k++) {
+            if(levelMap[j + 1][k].equals("⚫")) {
+              String aux = levelMap[j][k];
+              levelMap[j][k] = levelMap[j + 1][k];
+              levelMap[j + 1][k] = aux;
 
+            }
           }
         }
+        // Llena los espacios vacíos de la primera hilera.
+        boolean hasTopMatches = true;
+        while(hasTopMatches) {
+          hasTopMatches = false;
+          for (int l = 0; l < getColumns(); l++) {
+            if (levelMap[0][l].equals("⚫")) {
+              levelMap[0][l] = this.candy[random.nextInt(5)];
+              
+            }
+          }
+          // Verifica que la hilera generada no tenga matches.
+          /*for (int m = 0; m < getColumns() - 2; m++) {
+            if(levelMap[0][m].equals(levelMap[0][m + 1]) && levelMap[0][m].equals(levelMap[0][m + 2])) {
+              hasTopMatches = true;
+              levelMap[0][m] = "⚫";
+              levelMap[0][m + 1] = "⚫";
+              levelMap[0][m + 2] = "⚫";
+            }
+          } */
+        }
+        cleanConsole();
+        printMatrix();
+        try {
+          Thread.sleep(1000);
+        } catch (InterruptedException e) { }
       }
-      // Llena los espacios vacíos de la primera hilera.
-      boolean hasTopMatches = true;
-      while(hasTopMatches) {
-        hasTopMatches = false;
-        for (int l = 0; l < getColumns(); l++) {
-          if (levelMap[0][l].equals("⚫")) {
-            levelMap[0][l] = this.candy[random.nextInt(5)];
-            
-          }
-        }
-        // Verifica que la hilera generada no tenga matches.
-        for (int m = 0; m < getColumns() - 2; m++) {
-          if(levelMap[0][m].equals(levelMap[0][m + 1]) && levelMap[0][m].equals(levelMap[0][m + 2])) {
-            hasTopMatches = true;
-            levelMap[0][m] = "⚫";
-            levelMap[0][m + 1] = "⚫";
-            levelMap[0][m + 2] = "⚫";
-          }
-        }
+      input.nextLine();
+      if(finder.flagMatrix(levelMap)) {
+        finder.removeFlags(levelMap);
+        cleanConsole();
+        printMatrix();
+        try {
+          Thread.sleep(1000);
+        } catch (InterruptedException e) { }
+        continue;
+      } else {
+        return;
       }
-    cleanConsole();
-    printMatrix();
-    try {
-      Thread.sleep(1000);
-    } catch (InterruptedException e) { }
     }
   }
 

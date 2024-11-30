@@ -10,111 +10,168 @@ public class MatchFinder {
     this.columnsAux = columns;
     this.matchMatrix = new int[rows][columns];
   }
+  
+  private boolean flagMatches(int originRow, int originColumn, String[][] level) {
+    boolean foundMatch = false;
 
-  public void flagMatches(int originRow, int originColumn, String[][] level) {
-    flagLeft(originRow, originColumn, level);
-    flagRight(originRow, originColumn, level);
-    flagUp(originRow, originColumn, level);
-    flagDown(originRow, originColumn, level);
+    if(flagLeft(originRow, originColumn, level)) {
+      foundMatch = true;
+    }
+    if(flagRight(originRow, originColumn, level)) {
+      foundMatch = true;
+    }
+    if(flagUp(originRow, originColumn, level)) {
+      foundMatch = true;
+    }
+    if(flagDown(originRow, originColumn, level)) {
+      foundMatch = true;
+    }
+    if(flagCenter(originRow, originColumn, level)) {
+      foundMatch = true;
+    }
+    return foundMatch;
   }
   
-  private void flagLeft(int originRow, int originColumn, String[][] level) {
+  private boolean flagLeft(int originRow, int originColumn, String[][] level) {
+    boolean foundMatch = false;
+
+    if(originColumn < 1) {
+      return foundMatch;
+    }
+
     if(originColumn >= 2) {
       if (level[originRow][originColumn].equals(level[originRow][originColumn - 1]) 
       && level[originRow][originColumn].equals(level[originRow][originColumn - 2])) {
+        foundMatch = true;
         // Marca las posiciones en el matchmatrix.
         matchMatrix[originRow][originColumn] = 1;
         matchMatrix[originRow][originColumn - 1] = 1;
         matchMatrix[originRow][originColumn - 2] = 1;
         
         //Se mueve a la izquierda.
-        flagMatches(originRow, originColumn - 1, level);
+        flagLeft(originRow, originColumn - 1, level);
       } 
-      // Si no encuentra un match de tres, pero la siguiente posicion es match
-      // entonces solo se verfican las verticales de la siguiente.
-      else if (level[originRow][originColumn].equals(level[originRow][originColumn - 1])) {
-        flagUp(originRow, originColumn - 1, level);
-        flagDown(originRow, originColumn - 1, level);
-      }
     }
+    return foundMatch;
   }
 
-  private void flagRight(int originRow, int originColumn, String[][] level) {
+  private boolean flagRight(int originRow, int originColumn, String[][] level) {
+    boolean foundMatch = false;
+
+    if(originColumn > this.columnsAux - 2) {
+      return foundMatch;
+    }
+
     if(originColumn <= this.columnsAux - 3) {
       if (level[originRow][originColumn].equals(level[originRow][originColumn + 1]) 
       && level[originRow][originColumn].equals(level[originRow][originColumn + 2])) {
+        foundMatch = true;
         // Marca las posiciones en el matchmatrix.
         matchMatrix[originRow][originColumn] = 1;
         matchMatrix[originRow][originColumn + 1] = 1;
         matchMatrix[originRow][originColumn + 2] = 1;
         
         //Se mueve a la derecha.
-        flagMatches(originRow, originColumn + 1, level);
+        flagRight(originRow, originColumn + 1, level);
       } 
-      // Si no encuentra un match de tres, pero la siguiente posicion es match
-      // entonces solo se verfican las verticales de la siguiente.
-      else if (level[originRow][originColumn].equals(level[originRow][originColumn + 1])) {
-        flagUp(originRow, originColumn + 1, level);
-        flagDown(originRow, originColumn + 1, level);
-      }
     }
+    return foundMatch;
   }
   
-  private void flagUp(int originRow, int originColumn, String[][] level) {
+  private boolean flagUp(int originRow, int originColumn, String[][] level) {
+    boolean foundMatch = false;
+
+    if(originRow < 1) {
+      return foundMatch;
+    }
+
     if (originRow >= 2) {
       if (level[originRow][originColumn].equals(level[originRow - 1][originColumn]) 
       && level[originRow][originColumn].equals(level[originRow - 2][originColumn])) {
+        foundMatch = true;
         // Marca las posiciones en el matchmatrix.
         matchMatrix[originRow][originColumn] = 1;
         matchMatrix[originRow - 1][originColumn] = 1;
         matchMatrix[originRow - 2][originColumn] = 1;
 
         // Se mueve hacia arriba.
-        flagMatches(originRow - 1, originColumn, level);
-      }
-      // Si no encuentra un match de tres, pero la siguiente posicion es match
-      // entonces solo se verfican las horizontales de la siguiente.
-      else if (level[originRow][originColumn].equals(level[originRow - 1][originColumn])) {
-        flagLeft(originRow - 1, originColumn, level);
-        flagRight(originRow - 1, originColumn, level);
+        flagUp(originRow - 1, originColumn, level);
       }
     }
+    return foundMatch;
   }
 
-  private void flagDown(int originRow, int originColumn, String[][] level) {
+  private boolean flagDown(int originRow, int originColumn, String[][] level) {
+    boolean foundMatch = false;
+
+    if (originRow > rowsAux - 2) {
+      return foundMatch;
+    }
+
     if (originRow <= this.rowsAux - 3) {
       if (level[originRow][originColumn].equals(level[originRow + 1][originColumn]) 
       && level[originRow][originColumn].equals(level[originRow + 2][originColumn])) {
+        foundMatch = true;
         // Marca las posiciones en el matchmatrix.
         matchMatrix[originRow][originColumn] = 1;
         matchMatrix[originRow + 1][originColumn] = 1;
         matchMatrix[originRow + 2][originColumn] = 1;
 
         // Se mueve hacia abajo.
-        flagMatches(originRow + 1, originColumn, level);
-      }
-      // Si no encuentra un match de tres, pero la siguiente posicion es match
-      // entonces solo se verfican las horizontales de la siguiente.
-      else if (level[originRow][originColumn].equals(level[originRow + 1][originColumn])) {
-        flagLeft(originRow + 1, originColumn, level);
-        flagRight(originRow + 1, originColumn, level);
+        flagDown(originRow + 1, originColumn, level);
       }
     }
+    return foundMatch;
   }
 
-  public void flagMatrix(String[][] level) {
-    for (int i = 0; i < this.rowsAux; i++) {
-      for (int j = 0; j < this.columnsAux; j++) {
-        flagMatches(i, j, level);
+  private boolean flagCenter(int originRow, int originColumn, String[][] level) {
+    boolean foundMatch = false;
+
+    if (originRow >= 1 && originRow <= rowsAux - 2
+    && originColumn >= 1 && originColumn <= columnsAux - 2) {
+      // Verificar el centro horizontalmente.
+      if (level[originRow][originColumn].equals(level[originRow][originColumn - 1])
+      && level[originRow][originColumn].equals(level[originRow][originColumn + 1])) {
+        // Marca las opciones en el matchmatrix.
+        matchMatrix[originRow][originColumn] = 1;
+        matchMatrix[originRow][originColumn - 1] = 1;
+        matchMatrix[originRow][originColumn + 1] = 1;
+        foundMatch = true;
+      }
+      // Verifica el centro verticalmente. 
+      else if (level[originRow][originColumn].equals(level[originRow - 1][originColumn])
+      && level[originRow][originColumn].equals(level[originRow + 1][originColumn])) {
+        // Marca las opciones en el matchmatrix.
+        matchMatrix[originRow][originColumn] = 1;
+        matchMatrix[originRow + 1][originColumn] = 1;
+        matchMatrix[originRow - 1][originColumn] = 1;
+        foundMatch = true;
       }
     }
+    return foundMatch;
+  }
+
+  public boolean flagMatrix(String[][] level) {
+    boolean foundMatch = false;
+
+    for (int i = 0; i < this.rowsAux; i++) {
+      for (int j = 0; j < this.columnsAux; j++) {
+        if (!level[i][j].equals("⚫")){
+          if(flagMatches(i, j, level)) {
+              foundMatch = true;
+          }
+        }
+      }
+    }
+
+    return foundMatch;
   }
 
   public void removeFlags(String[][] level) {
     for (int i = 0; i < this.rowsAux; i++) {
       for (int j = 0; j < this.columnsAux; j++) {
         if (matchMatrix[i][j] == 1) {
-          level[i][j] = "0";
+          level[i][j] = "⚫";
         }
       }
     }
