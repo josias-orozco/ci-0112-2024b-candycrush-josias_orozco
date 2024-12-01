@@ -50,7 +50,7 @@ public class Level {
    * Método generateLevel se encarga de llenar la matriz inicial
    * con caramelos.
    */
-  private void  fillCandy() {
+  private void fillCandy() {
     while (true) {
       // Sube todas las posiciones que tengan un espacio abajo.
       for (int i = 0; i < getRows(); i++) {
@@ -75,14 +75,14 @@ public class Level {
             }
           }
           // Verifica que la hilera generada no tenga matches.
-          /*for (int m = 0; m < getColumns() - 2; m++) {
+          for (int m = 0; m < getColumns() - 2; m++) {
             if(levelMap[0][m].equals(levelMap[0][m + 1]) && levelMap[0][m].equals(levelMap[0][m + 2])) {
               hasTopMatches = true;
               levelMap[0][m] = "⚫";
               levelMap[0][m + 1] = "⚫";
               levelMap[0][m + 2] = "⚫";
             }
-          } */
+          } 
         }
         cleanConsole();
         printMatrix();
