@@ -8,13 +8,36 @@ import java.util.Scanner;
  * @version 1.0
  */
 public class Level {
+  /**
+   * Cantidad de filas de la matriz.
+   */
   private int rows;
+
+  /**
+   * Cantidad de columnas de la matriz.
+   */
   private int columns;
+
+  /**
+   * Array de caramelos de distinto color.
+   */
   private String[] candy = { "R1", "R2", "R3", "R4", "R5", "R6"};
-  private String[][] levelMap;
+  
+  /**
+   * Matriz de objetos tipo Candy.
+   */
+  private Candy[][] levelMap;
+
+  /**
+   * Objeto tipo random para obtener números aleatorios.
+   */
   private Random random;
-  private MatchFinder finder;
-  private Scanner input = new Scanner(System.in);
+
+  /**
+   * Objeto tipo Scanner para leer de la entrada estándar.
+   */
+  private Scanner input;
+
   /**
    * Constructor de la clase Level.
    * @param rows Recibe la cantidad de filas de la matriz.
@@ -23,11 +46,10 @@ public class Level {
   public Level(int rows, int colums) {
     this.rows = rows;
     this.columns = colums;
-    this.levelMap = new String[rows][colums];
-    this.finder = new MatchFinder(rows, colums);
-    random = new Random();
-    fillCanvas();
-    //fillCandy();
+    this.levelMap = new Candy[rows][colums];
+    this.random = new Random();
+    this.input = new Scanner(System.in);
+    //fillCanvas();
   }
 
   /**
@@ -46,65 +68,7 @@ public class Level {
     return this.columns;
   }
 
-  /**
-   * Método generateLevel se encarga de llenar la matriz inicial
-   * con caramelos.
-   */
-  private void fillCandy() {
-    while (true) {
-      // Sube todas las posiciones que tengan un espacio abajo.
-      for (int i = 0; i < getRows(); i++) {
-        for (int j = getRows() - 2; j >= 0; j--) {
-          for (int k = 0; k < getColumns(); k++) {
-            if(levelMap[j + 1][k].equals("--")) {
-              String aux = levelMap[j][k];
-              levelMap[j][k] = levelMap[j + 1][k];
-              levelMap[j + 1][k] = aux;
-
-            }
-          }
-        }
-        // Llena los espacios vacíos de la primera hilera.
-        boolean hasTopMatches = true;
-        while(hasTopMatches) {
-          hasTopMatches = false;
-          for (int l = 0; l < getColumns(); l++) {
-            if (levelMap[0][l].equals("--")) {
-              levelMap[0][l] = this.candy[random.nextInt(5)];
-              
-            }
-          }
-          // Verifica que la hilera generada no tenga matches.
-          for (int m = 0; m < getColumns() - 2; m++) {
-            if(levelMap[0][m].equals(levelMap[0][m + 1]) && levelMap[0][m].equals(levelMap[0][m + 2])) {
-              hasTopMatches = true;
-              levelMap[0][m] = "⚫";
-              levelMap[0][m + 1] = "⚫";
-              levelMap[0][m + 2] = "⚫";
-            }
-          } 
-        }
-        cleanConsole();
-        printMatrix();
-        try {
-          Thread.sleep(1000);
-        } catch (InterruptedException e) { }
-      }
-      input.nextLine();
-      if(finder.flagMatrix(levelMap)) {
-        finder.removeFlags(levelMap);
-        cleanConsole();
-        printMatrix();
-        try {
-          Thread.sleep(1000);
-        } catch (InterruptedException e) { }
-        continue;
-      } else {
-        return;
-      }
-    }
-  }
-
+  /* 
   private void fillCanvas() {
     for (int i = 0; i < getRows(); i++) {
       for (int j = 0; j < getColumns(); j++) {
@@ -112,21 +76,27 @@ public class Level {
       }
     }
   }  
+  */
 
+  /**
+   * Método printMatrix permite imprimir el nivel en la
+   * salida estándar.
+   */
   public void printMatrix() {
     for (int i = 0; i < getRows(); i++) {
       for (int j = 0; j < getColumns(); j++) {
         System.out.print(levelMap[i][j] + " ");
       }
       System.out.println();
-      System.out.println();
     }
+    System.out.println();
   }
+
   /**
    * Método getLevel devuelve la matriz del nivel.
    * @return Matriz del nivel.
    */
-  public String[][] getLevel() {
+  public Candy[][] getLevel() {
     return this.levelMap;
   }
 
@@ -134,10 +104,13 @@ public class Level {
    * Método setLevel permite definir el nivel de la clase Level.
    * @param level Recibe una matriz.
    */
-  public void setLevel(String[][] level) {
+  public void setLevel(Candy[][] level) {
     this.levelMap = level;
   }
 
+  /**
+   * Método cleanConsole permite limpiar la salida estándar.
+   */
   public void cleanConsole() {
     System.out.print("\033[H\033[2J");
     System.out.flush();

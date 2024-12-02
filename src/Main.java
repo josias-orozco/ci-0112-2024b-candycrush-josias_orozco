@@ -4,36 +4,42 @@ public class Main {
     Scanner input = new Scanner(System.in);
     int rows = input.nextInt();
     int columns = input.nextInt();
-    String[][] matrix = new String[rows][columns];
+    Candy[][] matrix = new Candy[rows][columns];
 
     Level map = new Level(rows, columns);
     LevelAnalyzer analyzer = new LevelAnalyzer(rows, columns);
 
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < columns; j++) {
-        matrix[i][j] = input.next();
+
+        String aux = input.next();
+        char type = aux.charAt(0);
+        int color = Character.getNumericValue(aux.charAt(1));
+        Candy newCandy = new Candy(color, type);
+        matrix[i][j] = newCandy;
       }
     }
+
     map.setLevel(matrix);
     map.cleanConsole();
     map.printMatrix();
 
-    try {
-      Thread.sleep(1000);
-    } catch (InterruptedException e) { }
-
     for(int i = 0; i < rows; i ++) {
       for (int j = 0; j < columns; j++) {
-        if(analyzer.findBomb(i,j, map.getLevel())){
-          map.cleanConsole();
+
+        int colorAux = map.getLevel()[i][j].getColor();
+        char typeAux = map.getLevel()[i][j].getType();
+
+        if(analyzer.findBomb(i, j, colorAux, typeAux, map.getLevel())){
           map.printMatrix();
           try {
-            Thread.sleep(1000);
+            Thread.sleep(3000);
           } catch (InterruptedException e) { }
         }
       }
     }
 
+    /* 
     for (int i = 0; i < rows; i++) {
       for (int j = rows - 2; j >= 0; j--) {
         for (int k = 0; k < columns; k++) {
@@ -45,12 +51,9 @@ public class Main {
           }
         }
       }
-
-      map.cleanConsole();
-      map.printMatrix();
-      try {
-        Thread.sleep(1000);
-      } catch (InterruptedException e) { }
+    */
+     // map.cleanConsole();
+      //map.printMatrix();
     }
   }
-}
+
