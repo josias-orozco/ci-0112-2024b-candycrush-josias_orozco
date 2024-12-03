@@ -25,7 +25,7 @@ public class Candy {
    * @param color Recibe el color del candy.
    * @param type Recibe el tipo del candy.
    */
-  public Candy(int color, char type) {
+  public Candy(final int color, final char type) {
     this.color = color;
     this.type = type;
     this.status = true;
@@ -35,7 +35,7 @@ public class Candy {
    * Método setColor define el color de un candy.
    * @param color Recibe el color del candy.
    */
-  public void setColor(int color) {
+  public void setColor(final int color) {
     this.color = color;
   }
 
@@ -43,7 +43,7 @@ public class Candy {
    * Método setType define el tipo del candy.
    * @param type Recibe el tipo del candy.
    */
-  public void setType(char type) {
+  public void setType(final char type) {
     this.type = type;
   }
 
@@ -73,12 +73,20 @@ public class Candy {
   }
 
   /**
+   * Método getStatus devuelve el estado de un candy.
+   * @return Estado de un candy, true o false.
+   */
+  public boolean getStatus() {
+    return this.status;
+  }
+
+  /**
    * Método toString de la clase Candy.
    */
   @Override
   public String toString() {
     String txt = "";
-    if (status == false) {
+    if (!status) {
       txt = txt + "--";
       return txt;
     } else {

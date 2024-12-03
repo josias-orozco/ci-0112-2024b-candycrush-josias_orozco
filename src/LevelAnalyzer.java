@@ -1,43 +1,105 @@
+/**
+ * Clase LevelAnalyzer permite analizar una matriz en busca de matches.
+ *
+ * @author Josías Orozco
+ * @version 1.0
+ */
 public class LevelAnalyzer {
+  /**
+   * Matriz auxiliar que permite almacenar matches.
+   */
   private int[][] matchMatrix;
+
+  /**
+   * Atributo que almacena la cantidad de filas del nivel.
+   */
   private int rowsAux;
+
+  /**
+   * Atributo que almacena la cantidad de columnas del nivel.
+   */
   private int columnsAux;
 
-  public LevelAnalyzer(int rows, int columns) {
+  /**
+   * Constructor de la clase LevelAnalyzer.
+   * @param rows Recibe la cantidad de filas.
+   * @param columns Recibe la cantidad de columnas.
+   */
+  public LevelAnalyzer(final int rows, final int columns) {
     this.rowsAux = rows;
     this.columnsAux = columns;
     this.matchMatrix = new int[rows][columns];
   }
-  
-  // Analiza una posición de una matriz por algún tipo de combinación.
-  public void analyzeLevel(int oRow, int oColumn, int color, char type, Candy[][] level) {
-    if(findBomb(oRow, oColumn, color, type, level)) {
-      return;
+
+  /**
+   * Método analyzeLevel determina si hay alguna combinación válida
+   * en una posición dada.
+   * @param oRow Recibe la coordenada en filas.
+   * @param oColumn Recibe la coordenada columnas.
+   * @param color Recibe el color del candy de la posición.
+   * @param type Recibe el tipo del candy de la posición.
+   * @param level Recibe la matriz del juego.
+   * @return True o false, si encontró una combinación válida o no.
+   */
+  public boolean analyzeLevel(final int oRow, final int oColumn,
+   final int color, final char type, final Candy[][] level) {
+    boolean foundMatch = false;
+
+    if (!level[oRow][oColumn].getStatus()) {
+      return false;
     }
+
+    if (findBomb(oRow, oColumn, color, type, level)) {
+      foundMatch = true;
+      return foundMatch;
+    }
+
+    if (findLShape(oRow, oColumn, color, type, level)) {
+      foundMatch = true;
+      return foundMatch;
+    }
+
+    if (findTShape(oRow, oColumn, color, type, level)) {
+      foundMatch = true;
+      return foundMatch;
+    }
+
+    if (findStrip(oRow, oColumn, color, type, level)) {
+      foundMatch = true;
+      return foundMatch;
+    }
+
+    if (findRegular(oRow, oColumn, color, type, level)) {
+      foundMatch = true;
+      return foundMatch;
+    }
+
+    return foundMatch;
+
   }
 
   // Busca una bomba en la casilla brindada.
-  public boolean findBomb(int oRow, int oColumn, int color, char type, Candy[][] level){
+  private boolean findBomb(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     boolean found = false;
 
-    if(found == false) {
-      if(findVerticalBomb(oRow, oColumn, color, type, level)) {
+    if (!found) {
+      if (findVerticalBomb(oRow, oColumn, color, type, level)) {
         found = true;
-      
       }
     }
 
-    if (found == false) {
-      if(findHorizontalBomb(oRow, oColumn, color, type, level)) {
+    if (!found) {
+      if (findHorizontalBomb(oRow, oColumn, color, type, level)) {
         found = true;
-       
       }
     }
     return found;
   }
 
   // Busca una hilera de 5 o más, verticalmente.
-  private boolean findVerticalBomb(int oRow, int oColumn, int color, char type, Candy[][] level) {
+  private boolean findVerticalBomb(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     boolean found = false;
     int counter = 0;
     int bombX = 0;
@@ -45,18 +107,12 @@ public class LevelAnalyzer {
 
     flagDown(oRow, oColumn, color, type, level);
 
-    // Busca la primera posicion del match.
-    for(int i = 0; i < this.rowsAux; i++) {
-      if (matchMatrix[i][oColumn] == 1) {
-        bombX = i;
-        bombY = oColumn;
-        break;
-      }
-    }
+    bombX = oRow;
+    bombY = oColumn;
 
     // Cuenta la cantidad de caramelos del match.
-    for (int j = 0; j < this.rowsAux; j++) {
-      if (matchMatrix[j][oColumn] == 1) {
+    for (int j = oRow; j < this.rowsAux; j++) {
+      if (level[j][oColumn].getColor() == color) {
         counter++;
       }
     }
@@ -71,7 +127,8 @@ public class LevelAnalyzer {
   }
 
   // Busca una hilera de 5 o más, horizontalmente.
-  private boolean findHorizontalBomb(int oRow, int oColumn, int color, char type, Candy[][] level) {
+  private boolean findHorizontalBomb(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     boolean found = false;
     int counter = 0;
     int bombX = 0;
@@ -79,18 +136,12 @@ public class LevelAnalyzer {
 
     flagRight(oRow, oColumn, color, type, level);
 
-    // Busca la primera posicion del match.
-    for(int i = 0; i < this.columnsAux; i++) {
-      if (this.matchMatrix[oRow][i] == 1) {
-        bombX = oRow;
-        bombY = i;
-        break;
-      }
-    }
+    bombX = oRow;
+    bombY = oColumn;
 
     // Cuenta la cantidad de caramelos del match.
-    for (int j = 0; j < this.columnsAux; j++) {
-      if (matchMatrix[oRow][j] == 1) {
+    for (int j = oColumn; j < this.columnsAux; j++) {
+      if (level[oRow][j].getColor() == color) {
         counter++;
       }
     }
@@ -106,15 +157,17 @@ public class LevelAnalyzer {
   }
 
   // Busca matches a la derecha.
-  private boolean flagRight(int oRow, int oColumn, int color, char type, Candy[][] level) {
+  private boolean flagRight(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     boolean foundMatch = false;
 
-    if(oColumn >= this.columnsAux - 1) {
+    if (oColumn >= this.columnsAux - 1) {
       return foundMatch;
     }
 
-    if(oColumn <= this.columnsAux - 2) {
-      if (level[oRow][oColumn].getColor() == level[oRow][oColumn + 1].getColor()) {
+    if (oColumn <= this.columnsAux - 2) {
+      if (level[oRow][oColumn].getColor()
+        == level[oRow][oColumn + 1].getColor()) {
         foundMatch = true;
 
         int nextColor = level[oRow][oColumn + 1].getColor();
@@ -122,16 +175,17 @@ public class LevelAnalyzer {
         // Marca las posiciones en el matchmatrix.
         flagMatches(oRow, oColumn, color, type, level);
         flagMatches(oRow, oColumn + 1, nextColor, nextType, level);
-        
+
         //Se mueve a la derecha.
         flagRight(oRow, oColumn + 1, nextColor, nextType, level);
-      } 
+      }
     }
     return foundMatch;
   }
-  
+
   // Busca matches hacia abajo.
-  private boolean flagDown(int oRow, int oColumn, int color, char type, Candy[][] level) {
+  private boolean flagDown(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     boolean foundMatch = false;
 
     if (oRow >= rowsAux - 1) {
@@ -139,7 +193,8 @@ public class LevelAnalyzer {
     }
 
     if (oRow <= this.rowsAux - 2) {
-      if (level[oRow][oColumn].getColor() == level[oRow + 1][oColumn].getColor()) {
+      if (level[oRow][oColumn].getColor()
+        == level[oRow + 1][oColumn].getColor()) {
         foundMatch = true;
 
         int nextColor = level[oRow + 1][oColumn].getColor();
@@ -157,15 +212,19 @@ public class LevelAnalyzer {
   }
 
   // Crea flags en la matriz auxiliar.
-  public void flagMatches(int oRow, int oColumn, int color, char type, Candy[][] level) {
+  private void flagMatches(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     if (color == 0 || type == '-') {
       return;
     }
 
-    switch(type) {
+    switch (type) {
+      // Caramelo regular.
       case 'R':
         this.matchMatrix[oRow][oColumn] = 1;
         break;
+
+      // Rayas verticales.
       case 'V':
         this.matchMatrix[oRow][oColumn] = 1;
         for (int i = 0; i < this.rowsAux; i++) {
@@ -173,11 +232,17 @@ public class LevelAnalyzer {
             continue;
           }
 
+          if (matchMatrix[i][oColumn] == 1) {
+            continue;
+          }
+
           int colorAux = level[i][oColumn].getColor();
           char typeAux = level[i][oColumn].getType();
-          flagMatches(oRow, oColumn, colorAux, typeAux, level);
+          flagMatches(i, oColumn, colorAux, typeAux, level);
         }
         break;
+
+      // Rayas horizontales.
       case 'H':
         this.matchMatrix[oRow][oColumn] = 1;
         for (int i = 0; i < this.columnsAux; i++) {
@@ -185,44 +250,122 @@ public class LevelAnalyzer {
             continue;
           }
 
+          if (matchMatrix[oRow][i] == 1) {
+            continue;
+          }
+
           int colorAux = level[oRow][i].getColor();
           char typeAux = level[oRow][i].getType();
-          flagMatches(oRow, oColumn, colorAux, typeAux, level);
+          flagMatches(oRow, i, colorAux, typeAux, level);
         }
+        break;
+
+      // Elemento wrapped.
+      case 'W':
+        this.matchMatrix[oRow][oColumn] = 1;
+        flagWrappedAux(oRow, oColumn, color, type, level);
+        break;
+
+      // Bomba de color.
+      case 'B':
+        this.matchMatrix[oRow][oColumn] = 1;
+        for (int i = 0; i < this.rowsAux; i++) {
+          for (int j = 0; j < this.columnsAux; j++) {
+            if (i == oRow && j == oColumn) {
+              continue;
+            }
+
+            if (matchMatrix[i][j] == 1) {
+              continue;
+            }
+
+            if (level[i][j].getColor() == color) {
+              int colorAux = level[i][j].getColor();
+              char typeAux = level[i][j].getType();
+
+              flagMatches(i, j, colorAux, typeAux, level);
+            }
+          }
+        }
+        break;
+
+      default:
+        break;
     }
   }
 
+  // Auxiliar para el flag de elementos tipo wrapped.
+  private void flagWrappedAux(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+      int[][] wrappedShape = {
+        {-1, 0}, {-1, 1}, {0, 1}, {1, 1},
+        {1, 0}, {1, -1}, {0, -1}, {-1, -1}
+      };
+
+      for (int[] pos : wrappedShape) {
+        int x = pos[0];
+        int y = pos[1];
+
+        if (oRow + x >= 0 && oRow + x <= rowsAux - 1 && oColumn + y >= 0
+          && oColumn + y <= columnsAux - 1) {
+
+            if (matchMatrix[oRow + x][oColumn + y] == 1) {
+              continue;
+            }
+
+            int colorAux = level[oRow + x][oColumn + y].getColor();
+            char typeAux = level[oRow + x][oColumn + y].getType();
+            flagMatches(oRow + x, oColumn + y, colorAux, typeAux, level);
+        }
+      }
+
+  }
+
   // Encuentra Ts desde una posición.
-  private boolean findTShape(int oRow, int oColumn, int color, char type, Candy[][] level) {
-    int size = 1;
+  private boolean findTShape(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+
     boolean found = false;
     int candyAux = level[oRow][oColumn].getColor();
 
-    int[][][] Tshapes = {
-      {{0, 0}, {0,1}, {0, 2}, {1, 1}, {2, 1}},  // T1
+    int[][][] shapesT = {
+      {{0, 0}, {0, 1}, {0, 2}, {1, 1}, {2, 1}},  // T1
       {{0, 0}, {1, 0}, {2, -1}, {2, 0}, {2, 1}}, // T2
       {{0, 0}, {1, 0}, {1, 1}, {1, 2}, {2, 0}}, // T3
       {{0, 0}, {1, -2}, {1, -1}, {1, 1}, {2, 1}} // T4
     };
 
-    for (int[][] shape : Tshapes) {
+    for (int[][] shape : shapesT) {
+      int elementX = oRow;
+      int elementY = oColumn;
+
       for (int[] pos : shape) {
         int x = pos[0];
         int y = pos[1];
+        if (oRow + x >= 0 && oRow + x <= rowsAux - 1 && oColumn + y >= 0
+          && oColumn + y <= columnsAux - 1) {
 
-        if(level[oRow + x][oColumn + y].getColor() == candyAux) {
-          this.matchMatrix[oRow + x][oColumn + y] = size;
-          found = true;
-          size++;
+          if (level[oRow + x][oColumn + y].getColor() == candyAux) {
+            int colorAux = level[oRow + x][oColumn + y].getColor();
+            char typeAux = level[oRow + x][oColumn + y].getType();
+
+            flagMatches(oRow + x, oColumn + y, colorAux, typeAux, level);
+            found = true;
+          } else {
+            found = false;
+            resetMatchMatrix();
+            break;
+          }
         } else {
           found = false;
-          size = 1;
           resetMatchMatrix();
           break;
         }
       }
 
       if (found) {
+        removeFlags(level);
+        level[elementX][elementY] = new Candy(color, 'W');
         break;
       }
     }
@@ -230,43 +373,206 @@ public class LevelAnalyzer {
   }
 
   // Encuentra Ls desde una posición.
-  private boolean findLShape(int oRow, int oColumn, int color, char type, Candy[][] level) {
-    int size = 1;
+  private boolean findLShape(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
     boolean found = false;
     int candyAux = level[oRow][oColumn].getColor();
 
-    int[][][] Lshapes = {
-      {{0, 0}, {0, 1}, {2, 0}, {2, 1}, {2, 2}},  // L1
+    int[][][] shapesL = {
+      {{0, 0}, {1, 0}, {2, 0}, {2, 1}, {2, 2}},  // L1
       {{0, 0}, {1, 0}, {2, -2}, {2, -1}, {2, 0}}, // L2
       {{0, 0}, {0, 1}, {0, 2}, {1, 0}, {2, 0}}, // L3
       {{0, 0}, {0, 1}, {0, 2}, {1, 2}, {2, 2}} // L4
     };
 
-    for (int[][] shape : Lshapes) {
+    for (int[][] shape : shapesL) {
+      int elementX = oRow;
+      int elementY = oColumn;
+
       for (int[] pos : shape) {
         int x = pos[0];
         int y = pos[1];
 
-        if(level[oRow + x][oColumn + y].getColor() == candyAux) {
-          this.matchMatrix[oRow + x][oColumn + y] = size;
-          found = true;
-          size++;
+        if (oRow + x >= 0 && oRow + x <= rowsAux - 1 && oColumn + y >= 0
+          && oColumn + y <= columnsAux - 1) {
+
+          if (level[oRow + x][oColumn + y].getColor() == candyAux) {
+            int colorAux = level[oRow + x][oColumn + y].getColor();
+            char typeAux = level[oRow + x][oColumn + y].getType();
+
+            flagMatches(oRow + x, oColumn + y, colorAux, typeAux, level);
+            found = true;
+          } else {
+            found = false;
+            resetMatchMatrix();
+            break;
+          }
         } else {
           found = false;
-          size = 1;
           resetMatchMatrix();
           break;
         }
       }
 
       if (found) {
+        removeFlags(level);
+        level[elementX][elementY] = new Candy(color, 'W');
         break;
       }
     }
     return found;
   }
 
-  public void removeFlags(Candy[][] level) {
+  // Encuentra un elemento de rayas en la casilla brindada.
+  private boolean findStrip(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+    boolean found = false;
+    if (!found) {
+      if (findVerticalStrip(oRow, oColumn, color, type, level)) {
+        found = true;
+      }
+    }
+
+    if (!found) {
+      if (findHorizontalStrip(oRow, oColumn, color, type, level)) {
+        found = true;
+      }
+    }
+    return found;
+  }
+
+  // Busca una hilera de 4 caramelos verticalmente.
+  private boolean findVerticalStrip(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+    boolean found = false;
+    int counter = 0;
+    int bombX = 0;
+    int bombY = 0;
+
+    flagDown(oRow, oColumn, color, type, level);
+
+    bombX = oRow;
+    bombY = oColumn;
+
+    // Cuenta la cantidad de caramelos del match.
+    for (int j = oRow; j < this.rowsAux; j++) {
+      if (level[j][oColumn].getColor() == color) {
+        counter++;
+      }
+    }
+
+    if (counter == 4) {
+      removeFlags(level);
+      level[bombX][bombY] = new Candy(color, 'V');
+      found = true;
+    }
+    resetMatchMatrix();
+    return found;
+  }
+
+  // Busca una hilera de 4 caramelos horizontalmente.
+  private boolean findHorizontalStrip(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+    boolean found = false;
+    int counter = 0;
+    int bombX = 0;
+    int bombY = 0;
+
+    flagRight(oRow, oColumn, color, type, level);
+
+    bombX = oRow;
+    bombY = oColumn;
+
+    // Cuenta la cantidad de caramelos del match.
+    for (int j = oColumn; j < this.columnsAux; j++) {
+      if (level[oRow][j].getColor() == color) {
+        counter++;
+      }
+    }
+
+    if (counter == 4) {
+      removeFlags(level);
+      level[bombX][bombY] = new Candy(color, 'H');
+      found = true;
+    }
+
+    resetMatchMatrix();
+    return found;
+  }
+
+  // Encuentra hileras 3 de en la casilla brindada.
+  private boolean findRegular(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+
+    boolean found = false;
+    if (!found) {
+      if (findVerticalRegular(oRow, oColumn, color, type, level)) {
+        found = true;
+      }
+    }
+
+    if (!found) {
+      if (findHorizontalRegular(oRow, oColumn, color, type, level)) {
+        found = true;
+      }
+    }
+    return found;
+  }
+
+  // Encuentra una hilera de 3 verticalmente.
+  private boolean findVerticalRegular(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+    boolean found = false;
+    int counter = 0;
+    flagDown(oRow, oColumn, color, type, level);
+
+    // Cuenta la cantidad de caramelos del match.
+    // Cuenta la cantidad de caramelos del match.
+    for (int j = oRow; j < this.rowsAux; j++) {
+      if (level[j][oColumn].getColor() == color) {
+        counter++;
+      }
+    }
+
+    if (counter == 3) {
+      removeFlags(level);
+      found = true;
+    }
+    resetMatchMatrix();
+    return found;
+  }
+
+  // Encuentra una hilera de 3 horizontalmente.
+  private boolean findHorizontalRegular(final int oRow, final int oColumn,
+    final int color, final char type, final Candy[][] level) {
+    boolean found = false;
+    int counter = 0;
+
+    flagRight(oRow, oColumn, color, type, level);
+
+    // Cuenta la cantidad de caramelos del match.
+    for (int j = oColumn; j < this.columnsAux; j++) {
+      if (level[oRow][j].getColor() == color) {
+        counter++;
+      }
+    }
+
+    if (counter == 3) {
+      removeFlags(level);
+      found = true;
+    }
+
+    resetMatchMatrix();
+    return found;
+  }
+
+  /**
+   * Método removeFlags elimina, de la matriz original, todas
+   * los candy que esten representados con un 1 en la posición de
+   * matchMatrix.
+   * @param level Recibe la matriz del juego.
+   */
+  public void removeFlags(final Candy[][] level) {
     for (int i = 0; i < this.rowsAux; i++) {
       for (int j = 0; j < this.columnsAux; j++) {
         if (matchMatrix[i][j] == 1) {
@@ -277,7 +583,9 @@ public class LevelAnalyzer {
     resetMatchMatrix();
   }
 
-  // Reinia la matriz auxiliar.
+  /**
+   * Método resetMatchMatrix reinicia la matriz auxiliar.
+   */
   public void resetMatchMatrix() {
     for (int i = 0; i < this.rowsAux; i++) {
       for (int j = 0; j < this.columnsAux; j++) {
@@ -285,14 +593,5 @@ public class LevelAnalyzer {
       }
     }
   }
-  
-  // Imprime la matriz auxiliar (Solo para testear).
-  public void printMatchMatrix() {
-    for (int i = 0; i < this.rowsAux; i++) {
-      for (int j = 0; j < this.columnsAux; j++) {
-        System.out.print(matchMatrix[i][j] + " ");
-      }
-      System.out.println();
-    }
-  }
+
 }

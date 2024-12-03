@@ -3,7 +3,7 @@ import java.util.Scanner;
 /**
  * Clase Level genera un objeto tipo Level que corresponde a
  * la matriz principal del juego CandyCrush.
- * 
+ *
  * @author Josías Orozco
  * @version 1.0
  */
@@ -21,8 +21,8 @@ public class Level {
   /**
    * Array de caramelos de distinto color.
    */
-  private String[] candy = { "R1", "R2", "R3", "R4", "R5", "R6"};
-  
+  private String[] candy = {"R1", "R2", "R3", "R4", "R5", "R6"};
+
   /**
    * Matriz de objetos tipo Candy.
    */
@@ -43,7 +43,7 @@ public class Level {
    * @param rows Recibe la cantidad de filas de la matriz.
    * @param colums Recibe la cantidad de columnas de la matriz.
    */
-  public Level(int rows, int colums) {
+  public Level(final int rows, final int colums) {
     this.rows = rows;
     this.columns = colums;
     this.levelMap = new Candy[rows][colums];
@@ -62,20 +62,20 @@ public class Level {
 
   /**
    * Método getColumns devuelve la cantidad de columnas.
-   * @return
+   * @return Cantidad de columnas.
    */
   public int getColumns() {
     return this.columns;
   }
 
-  /* 
+  /*
   private void fillCanvas() {
     for (int i = 0; i < getRows(); i++) {
       for (int j = 0; j < getColumns(); j++) {
         levelMap[i][j] = "--";
       }
     }
-  }  
+  }
   */
 
   /**
@@ -104,7 +104,7 @@ public class Level {
    * Método setLevel permite definir el nivel de la clase Level.
    * @param level Recibe una matriz.
    */
-  public void setLevel(Candy[][] level) {
+  public void setLevel(final Candy[][] level) {
     this.levelMap = level;
   }
 
