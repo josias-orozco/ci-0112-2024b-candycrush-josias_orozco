@@ -1,5 +1,4 @@
-import java.util.Random;
-import java.util.Scanner;
+
 /**
  * Clase Level genera un objeto tipo Level que corresponde a
  * la matriz principal del juego CandyCrush.
@@ -19,24 +18,9 @@ public class Level {
   private int columns;
 
   /**
-   * Array de caramelos de distinto color.
-   */
-  private String[] candy = {"R1", "R2", "R3", "R4", "R5", "R6"};
-
-  /**
    * Matriz de objetos tipo Candy.
    */
   private Candy[][] levelMap;
-
-  /**
-   * Objeto tipo random para obtener números aleatorios.
-   */
-  private Random random;
-
-  /**
-   * Objeto tipo Scanner para leer de la entrada estándar.
-   */
-  private Scanner input;
 
   /**
    * Constructor de la clase Level.
@@ -47,9 +31,7 @@ public class Level {
     this.rows = rows;
     this.columns = colums;
     this.levelMap = new Candy[rows][colums];
-    this.random = new Random();
-    this.input = new Scanner(System.in);
-    //fillCanvas();
+    loadLevel();
   }
 
   /**
@@ -68,28 +50,36 @@ public class Level {
     return this.columns;
   }
 
-  /*
-  private void fillCanvas() {
-    for (int i = 0; i < getRows(); i++) {
-      for (int j = 0; j < getColumns(); j++) {
-        levelMap[i][j] = "--";
-      }
-    }
-  }
-  */
-
   /**
    * Método printMatrix permite imprimir el nivel en la
    * salida estándar.
    */
   public void printMatrix() {
+    System.out.print("  ");
+    for (int c = 0; c < getColumns(); c++) {
+      System.out.printf("%2d", c + 1);
+      System.out.print(" ");
+    }
+    System.out.println();
     for (int i = 0; i < getRows(); i++) {
+      System.out.print(i + 1 + " ");
       for (int j = 0; j < getColumns(); j++) {
         System.out.print(levelMap[i][j] + " ");
       }
       System.out.println();
     }
     System.out.println();
+  }
+
+  // Llena la matriz de espacios vacíos.
+  private void loadLevel() {
+    for (int i = 0; i < this.rows; i++) {
+      for (int j = 0; j < this.columns; j++) {
+        Candy candyAux = new Candy(0, '-');
+        candyAux.deleteCandy();
+        this.levelMap[i][j] = candyAux;
+      }
+    }
   }
 
   /**

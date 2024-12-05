@@ -32,16 +32,78 @@ public class LevelAnalyzer {
   }
 
   /**
-   * Método analyzeLevel determina si hay alguna combinación válida
-   * en una posición dada.
-   * @param oRow Recibe la coordenada en filas.
-   * @param oColumn Recibe la coordenada columnas.
-   * @param color Recibe el color del candy de la posición.
-   * @param type Recibe el tipo del candy de la posición.
-   * @param level Recibe la matriz del juego.
-   * @return True o false, si encontró una combinación válida o no.
+   * Método analyzeLevel recibe un mapa y maneja las combinaciones y matches
+   * del mismo.
+   * @param rows Recibe la cantidad de filas.
+   * @param columns Recibe la cantidad de columnas.
+   * @param map Recibe el mapa a analizar.
+   * @return Devuelve true o false, si el level contenía combinaciones
+   * o matches.
    */
-  public boolean analyzeLevel(final int oRow, final int oColumn,
+  public boolean analyzeLevel(final int rows, final int columns,
+    final Level map) {
+
+    // Imprime la matriz sin los cambios del analizador.
+    map.cleanConsole();
+    map.printMatrix();
+    try {
+      Thread.sleep(500);
+    } catch (InterruptedException e) { }
+    map.cleanConsole();
+
+    boolean stateControlled = true;
+    boolean hasFoundMatch = true;
+    while (hasFoundMatch) {
+      hasFoundMatch = false;
+      // Analizar cada casilla de la matriz.
+      for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
+
+          int colorAux = map.getLevel()[i][j].getColor();
+          char typeAux = map.getLevel()[i][j].getType();
+
+          // Si encuentra una combinación, la manifiesta.
+          if (analyzeAux(i, j, colorAux, typeAux, map.getLevel())) {
+            hasFoundMatch = true;
+            stateControlled = false;
+            map.cleanConsole();
+            map.printMatrix();
+            try {
+              Thread.sleep(500);
+            } catch (InterruptedException e) { }
+
+            for (int x = 0; x < rows; x++) {
+              boolean hasMoved = false;
+              for (int y = rows - 2; y >= 0; y--) {
+                for (int z = 0; z < columns; z++) {
+                  if (!map.getLevel()[y + 1][z].getStatus()
+                    && map.getLevel()[y][z].getStatus()) {
+
+                    Candy aux = map.getLevel()[y][z];
+                    map.getLevel()[y][z] = map.getLevel()[y + 1][z];
+                    map.getLevel()[y + 1][z] = aux;
+                    hasMoved = true;
+                  }
+                }
+              }
+
+              map.cleanConsole();
+              map.printMatrix();
+              if (hasMoved) {
+                try {
+                  Thread.sleep(500);
+                } catch (InterruptedException e) { }
+              }
+            }
+          }
+        }
+      }
+    }
+    return stateControlled;
+  }
+
+  // Analiza una casilla en específico de la matriz del nivel.
+  private boolean analyzeAux(final int oRow, final int oColumn,
    final int color, final char type, final Candy[][] level) {
     boolean foundMatch = false;
 
@@ -115,6 +177,11 @@ public class LevelAnalyzer {
       if (level[j][oColumn].getColor() == color) {
         counter++;
       }
+      if (j < this.rowsAux - 1) {
+        if (level[j + 1][oColumn].getColor() != color) {
+          break;
+        }
+      }
     }
 
     if (counter >= 5) {
@@ -143,6 +210,12 @@ public class LevelAnalyzer {
     for (int j = oColumn; j < this.columnsAux; j++) {
       if (level[oRow][j].getColor() == color) {
         counter++;
+      }
+
+      if (j < this.columnsAux - 1) {
+        if (level[oRow][j + 1].getColor() != color) {
+          break;
+        }
       }
     }
 
@@ -332,7 +405,7 @@ public class LevelAnalyzer {
       {{0, 0}, {0, 1}, {0, 2}, {1, 1}, {2, 1}},  // T1
       {{0, 0}, {1, 0}, {2, -1}, {2, 0}, {2, 1}}, // T2
       {{0, 0}, {1, 0}, {1, 1}, {1, 2}, {2, 0}}, // T3
-      {{0, 0}, {1, -2}, {1, -1}, {1, 1}, {2, 1}} // T4
+      {{0, 0}, {1, -2}, {1, -1}, {1, 0}, {2, 0}} // T4
     };
 
     for (int[][] shape : shapesT) {
@@ -459,6 +532,12 @@ public class LevelAnalyzer {
       if (level[j][oColumn].getColor() == color) {
         counter++;
       }
+
+      if (j < rowsAux - 1) {
+        if (level[j + 1][oColumn].getColor() != color) {
+          break;
+        }
+      }
     }
 
     if (counter == 4) {
@@ -487,6 +566,12 @@ public class LevelAnalyzer {
     for (int j = oColumn; j < this.columnsAux; j++) {
       if (level[oRow][j].getColor() == color) {
         counter++;
+      }
+
+      if (j < this.columnsAux - 1) {
+        if (level[oRow][j + 1].getColor() != color) {
+          break;
+        }
       }
     }
 
@@ -532,6 +617,12 @@ public class LevelAnalyzer {
       if (level[j][oColumn].getColor() == color) {
         counter++;
       }
+
+      if (j < rowsAux - 1) {
+        if (level[j + 1][oColumn].getColor() != color) {
+          break;
+        }
+      }
     }
 
     if (counter == 3) {
@@ -554,6 +645,12 @@ public class LevelAnalyzer {
     for (int j = oColumn; j < this.columnsAux; j++) {
       if (level[oRow][j].getColor() == color) {
         counter++;
+      }
+
+      if (j < this.columnsAux - 1) {
+        if (level[oRow][j + 1].getColor() != color) {
+          break;
+        }
       }
     }
 
