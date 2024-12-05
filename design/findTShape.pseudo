@@ -1,0 +1,47 @@
+// Algoritmo para encontrar Ts en la matriz. Genera el elemento Wrapped.
+function findTShape(oRow, oColumn, color, type, level) do
+  set found = false;
+  set candyAux = level[oRow][oColumn].getColor();
+
+  set shapesT = {
+      {{0, 0}, {0, 1}, {0, 2}, {1, 1}, {2, 1}},  // T1
+      {{0, 0}, {1, 0}, {2, -1}, {2, 0}, {2, 1}}, // T2
+      {{0, 0}, {1, 0}, {1, 1}, {1, 2}, {2, 0}}, // T3
+      {{0, 0}, {1, -2}, {1, -1}, {1, 0}, {2, 0}} // T4
+  };
+
+  // Verifica las coordenadas.
+  foreach shape in shapesT do
+      set elementX = oRow;
+      set elementY = oColumn;
+
+      foreach pos in shape do
+          set x = pos[0];
+          set y = pos[1];
+          if oRow + x >= 0 and oRow + x <= rowsAux - 1 and oColumn + y >= 0 and oColumn + y <= columnsAux - 1 do
+              if level[oRow + x][oColumn + y].getColor() == candyAux do
+                  set colorAux = level[oRow + x][oColumn + y].getColor();
+                  set typeAux = level[oRow + x][oColumn + y].getType();
+
+                  flagMatches(oRow + x, oColumn + y, colorAux, typeAux, level);
+                  set found = true;
+              else
+                  set found = false;
+                  resetMatchMatrix();
+                  break;
+              end
+          else
+              set found = false;
+              resetMatchMatrix();
+              break;
+          end
+      end
+
+      if found do
+          removeFlags(level);
+          set level[elementX][elementY] = new Candy(color, 'W');
+          break;
+      end
+  end
+  return found;
+end

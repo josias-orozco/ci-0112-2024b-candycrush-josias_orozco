@@ -1,0 +1,102 @@
+function analyzeLevel(rows, columns, map) do
+  // Imprime la matriz sin cambios del analizador.
+  map.cleanConsole();
+  map.printMatrix();
+  try
+      sleep(500);
+  catch InterruptedException e do end
+  map.cleanConsole();
+
+  stateControlled = true;
+  hasFoundMatch = true;
+  while hasFoundMatch do
+      hasFoundMatch = false;
+      // Analiza cada casilla de la matriz.
+      for set i = 0 hasta i < rows; i++ do
+          for set j = 0 hasta j < columns; j++ do
+
+              colorAux = map.getLevel()[i][j].getColor();
+              typeAux = map.getLevel()[i][j].getType();
+
+              // Si encuentra una match, la manifiesta.
+              if analyzeAux(i, j, colorAux, typeAux, map.getLevel()) do
+                  hasFoundMatch = true;
+                  stateControlled = false;
+                  map.cleanConsole();
+                  map.printMatrix();
+                  try
+                      sleep(500);
+                  catch InterruptedException e do end
+
+                  for set x = 0 hasta x < rows; x++ do
+                      hasMoved = false;
+                      for set y = rows - 2; hasta y >= 0; y-- do
+                          for set z = 0 hasta z < columns; z++ do
+                              if not map.getLevel()[y + 1][z].getStatus() and map.getLevel()[y][z].getStatus() do
+                                  aux = map.getLevel()[y][z];
+                                  map.getLevel()[y][z] = map.getLevel()[y + 1][z];
+                                  map.getLevel()[y + 1][z] = aux;
+                                  hasMoved = true;
+                              end
+                          end
+                      end
+
+                      map.cleanConsole();
+                      map.printMatrix();
+                      if hasMoved do
+                          try
+                              sleep(500);
+                          catch InterruptedException e do end
+                      end
+                  end
+              end
+          end
+      end
+  end
+  return stateControlled;
+end
+
+// Analiza una casilla específica de la matriz en busca de matches.
+function analyzeAux(oRow, oColumn, color, type, level) do
+  foundMatch = false;
+
+  if not level[oRow][oColumn].getStatus() do
+      return false;
+  end
+
+  // Busca una bomba.
+  if findBomb(oRow, oColumn, color, type, level) do
+      foundMatch = true
+      return foundMatch
+  end
+
+  // Busca una L.
+  if findLShape(oRow, oColumn, color, type, level) do
+      foundMatch = true
+      return foundMatch
+  end
+
+  // Busca una T.
+  if findTShape(oRow, oColumn, color, type, level) do
+      foundMatch = true
+      return foundMatch
+  end
+
+  // Busca un strip, es decir, una hilera de 4 matches.
+  // Es adaptado del algoritmo de bomb, con la diferencia
+  // de tener un if que busca un counter == 4;
+  if findStrip(oRow, oColumn, color, type, level) do
+      foundMatch = true
+      return foundMatch
+  end
+
+  // Busca una match regular, es decir, una hilera de 3 matches.
+  // Es adaptado del algoritmo de bomb, con la diferencia
+  // de tener un if que busca un counter == 3;
+  if findRegular(oRow, oColumn, color, type, level) do
+      foundMatch = true
+      return foundMatch
+  end
+
+  return foundMatch
+end

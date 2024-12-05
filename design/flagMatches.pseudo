@@ -1,0 +1,126 @@
+// Algoritmo para marcar matches en la matchmatrix.
+// Utiliza el tipo de los caramelos para trabajar recursivamente
+// ejecutando todos los efectos.
+function flagMatches(oRow, oColumn, color, type, level) do
+  if color == 0 or type == '-' do
+      return;
+  end
+
+  switch type do
+      // Caramelo regular
+      case 'R':
+          set this.matchMatrix[oRow][oColumn] = 1;
+          break;
+
+      // Caramelo de rayas verticales.
+      case 'V':
+          set this.matchMatrix[oRow][oColumn] = 1
+          for set i = 0; hasta i < this.rowsAux; i++ do
+              if i == oRow do
+                  continue;
+              end
+
+              if matchMatrix[i][oColumn] == 1 do
+                  continue;
+              end
+
+              set colorAux = level[i][oColumn].getColor();
+              set typeAux = level[i][oColumn].getType();
+              flagMatches(i, oColumn, colorAux, typeAux, level);
+          end
+          break;
+
+      // Caramelo de rayas horizontales.
+      case 'H':
+          set this.matchMatrix[oRow][oColumn] = 1
+          for set i = 0; hasta i < this.columnsAux; i++ do
+              if i == oColumn do
+                  continue;
+              end
+
+              if matchMatrix[oRow][i] == 1 do
+                  continue;
+              end
+
+              set colorAux = level[oRow][i].getColor();
+              set typeAux = level[oRow][i].getType();
+              flagMatches(oRow, i, colorAux, typeAux, level);
+          end
+          break;
+
+      // Elemento empaquetado.
+      case 'W':
+          set this.matchMatrix[oRow][oColumn] = 1;
+          flagWrappedAux(oRow, oColumn, color, type, level);
+          break;
+
+      // Bomba de color
+      case 'B':
+          set this.matchMatrix[oRow][oColumn] = 1
+          for set i = 0; i < this.rowsAux; i++ do
+              for set j = 0; j < this.columnsAux; j++ do
+                  if i == oRow and j == oColumn do
+                      continue;
+                  end
+
+                  if matchMatrix[i][j] == 1 do
+                      continue;
+                  end
+
+                  if level[i][j].getColor() == color do
+                      set colorAux = level[i][j].getColor();
+                      set typeAux = level[i][j].getType();
+                      flagMatches(i, j, colorAux, typeAux, level);
+                  end
+              end
+          end
+          break;
+
+      default:
+          break;
+  end
+end
+
+// Método auxiliar para flags de elementos empaquetados.
+function flagWrappedAux(oRow, oColumn, color, type, level) do
+set wrappedShape = {
+      {-1, 0}, {-1, 1}, {0, 1}, {1, 1},
+      {1, 0}, {1, -1}, {0, -1}, {-1, -1}
+  };
+
+  foreach pos in wrappedShape do
+      set x = pos[0];
+      set y = pos[1];
+
+      if oRow + x >= 0 and oRow + x <= rowsAux - 1 and oColumn + y >= 0 and oColumn + y <= columnsAux - 1 do
+          if matchMatrix[oRow + x][oColumn + y] == 1 do
+              continue;
+          end
+
+          set colorAux = level[oRow + x][oColumn + y].getColor();
+          set typeAux = level[oRow + x][oColumn + y].getType();
+          flagMatches(oRow + x, oColumn + y, colorAux, typeAux, level);
+      end
+  end
+end
+
+// Elimina los caramelos con flags.
+function removeFlags(level) do
+    for set i = 0; hasta i < rowsAux; i++ do
+        for set j = 0; hasta j < columnsAux j++ do
+            if matchMatrix[i][j] == 1 do
+                level[i][j].deleteCandy();
+            end
+        end
+    end
+    resetMatchMatrix();
+end
+
+// Reinicia la matchmatrix.
+function resetMatchMatrix() do
+    for set i = 0; hasta i < rowsAux; i++ do
+        for set = 0 hasta j < columnsAux; j++ do
+            set matchMatrix[i][j] = 0;
+        end
+    end
+end

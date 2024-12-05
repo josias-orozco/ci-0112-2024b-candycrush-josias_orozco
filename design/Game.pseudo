@@ -1,0 +1,33 @@
+// Algoritmo para el llenado de caramelos en espacios vacíos.
+function fillCandy() do
+  while true do
+      if not fillCandyAux(map.getLevel()) do
+          return;
+      end
+
+      // LLena los espacios vacíos en la primera fila.
+      for set i = 0; hasta i < this.columns; i++ do
+          if not map.getLevel()[0][i].getStatus() do
+              set colorAux = candy[random.nextInt(5)];
+              map.getLevel()[0][i] = new Candy(colorAux, 'R');
+          end
+      end
+
+      map.cleanConsole();
+      map.printMatrix();
+
+      try do
+          Thread.sleep(500);
+      end catch InterruptedException e do end
+
+      for set y = rows - 2; hasta y >= 0; y-- do
+          for set z = 0; hasta z < columns; z++ do
+              if not map.getLevel()[y + 1][z].getStatus() do
+                  set aux = map.getLevel()[y][z];
+                  map.getLevel()[y][z] = map.getLevel()[y + 1][z];
+                  map.getLevel()[y + 1][z] = aux;
+              end
+          end
+      end
+  end
+end

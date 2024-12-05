@@ -1,0 +1,141 @@
+// Algoritmo para encontrar una bomba.
+// No es necesario implementar más de busqueda vertical u horizontal.
+// Se adaptan de este algoritmo.
+function findBomb(oRow, oColumn, color, type, level) do
+  set found = false;
+
+  if not found do
+      if findVerticalBomb(oRow, oColumn, color, type, level) do
+          set found = true;
+      end
+  end
+
+  if not found do
+      if findHorizontalBomb(oRow, oColumn, color, type, level) do
+          set found = true;
+      end
+  end
+  return found;
+end
+
+// Busca una hilera de 5 caramelos del mismo color verticalmente.
+function findVerticalBomb(oRow, oColumn, color, type, level) do
+  set found = false;
+  set counter = 0;
+  set bombX = 0;
+  set bombY = 0;
+
+  flagDown(oRow, oColumn, color, type, level);
+
+  set bombX = oRow;
+  set bombY = oColumn;
+
+  // Counter de la cantidad de caramelos del match.
+  for set j = oRow hasta j < rowsAux; j++ do
+      if level[j][oColumn].getColor() == color do
+          set counter = counter + 1;
+      end
+      if j < this.rowsAux - 1 do
+          if level[j + 1][oColumn].getColor() != color do
+              break;
+          end
+      end
+  end
+
+  if counter >= 5 do
+      removeFlags(level);
+      level[bombX][bombY] = new Candy(color, 'B');
+      set found = true;
+  end
+
+  resetMatchMatrix();
+  return found;
+end
+
+// Busca una hilera de 5 caramelos del mismo color horizontalmente.
+function findHorizontalBomb(oRow, oColumn, color, type, level) do
+  set found = false;
+  set counter = 0;
+  set bombX = 0;
+  set bombY = 0;
+
+  flagRight(oRow, oColumn, color, type, level);
+
+  set bombX = oRow;
+  set bombY = oColumn;
+
+  // Count the number of candies in the match.
+  for set j = oColumn hasta j < columnsAux; j++ do
+      if level[oRow][j].getColor() == color do
+          set counter = counter + 1;
+      end
+
+      if j < this.columnsAux - 1 do
+          if level[oRow][j + 1].getColor() != color do
+              break;
+          end
+      end
+  end
+
+  if counter >= 5 do
+      removeFlags(level);
+      level[bombX][bombY] = new Candy(color, 'B');
+      set found = true;
+  end
+
+  resetMatchMatrix();
+  return found;
+end
+
+// Busca matches hacia la derecha recursivamente.
+function flagRight(oRow, oColumn, color, type, level) do
+  set foundMatch = false;
+
+  if oColumn >= this.columnsAux - 1 do
+      return foundMatch;
+  end
+
+  if oColumn <= this.columnsAux - 2 do
+      if level[oRow][oColumn].getColor() == level[oRow][oColumn + 1].getColor() do
+          set foundMatch = true;
+
+          set nextColor = level[oRow][oColumn + 1].getColor();
+          set nextType = level[oRow][oColumn + 1].getType();
+
+          // Crea flags de las posiciones en el matchmatrix.
+          flagMatches(oRow, oColumn, color, type, level);
+          flagMatches(oRow, oColumn + 1, nextColor, nextType, level);
+
+          // Se mueve a la derecha.
+          flagRight(oRow, oColumn + 1, nextColor, nextType, level);
+      end
+  end
+  return foundMatch;
+end
+
+// Busca matches hacia abajo recursivamente.
+function flagDown(oRow, oColumn, color, type, level) do
+  set foundMatch = false;
+
+  if oRow >= this.rowsAux - 1 do
+      return foundMatch;
+  end
+
+  if oRow <= this.rowsAux - 2 do
+      if level[oRow][oColumn].getColor() == level[oRow + 1][oColumn].getColor() do
+          set foundMatch = true;
+
+          set nextColor = level[oRow + 1][oColumn].getColor();
+          set nextType = level[oRow + 1][oColumn].getType();
+
+          // Crea flags de las posiciones en el matchmatrix.
+          flagMatches(oRow, oColumn, color, type, level);
+          flagMatches(oRow + 1, oColumn, nextColor, nextType, level);
+
+          // Se mueve hacia abajo.
+          flagDown(oRow + 1, oColumn, nextColor, nextType, level);
+      end
+  end
+  return foundMatch;
+end
+
