@@ -80,6 +80,23 @@ Además, se tendrá la opción de implementar una función interactiva al juego,
 
 - Si selecciona la opción **1** para empezar el videojuego, se le mostrará un tablero similar al siguiente:
 
+  ``` Java
+     🟠 🟢 🔴 🔴 🔵 🔴 🟢 🔵 🔵 
+     🟡 🔵 🟡 🔵 🟠 🔴 🟠 🟢 🔴 
+     🔴 🟢 🟢 🔴 🔵 🟡 🔴 🔵 🟢 
+     🔴 🟠 🔵 🔴 🔵 🟠 🔵 🔵 🔴 
+     🟠 🔴 🔴 🟢 🟡 🟢 🔴 🔴 🔵 
+     🟡 🔴 🟨 🔵 🔴 🔵 🔵 🟠 🔴 
+     🔵 🟡 🟢 🟢 🟠 🟢 🟡 🟢 🔵 
+     🟡 🔴 🟡 🟢 🔵 🟡 🔴 🟡 🔵 
+     🟡 🔵 🟡 🔴 🔵 🔴 🟠 🟢 🟡 
+
+    Escriba las coordenadas que desea intercambiar: 
+    Primer dulce (F, C):
+  ```
+
+    Las columnas y filas estarán numeradas y usted deberá elegir dos coordenadas (adyacentes) para intercambiar. El objetivo del juego es crear tantas matches y combinaciones como sea posible.
+
 ## Créditos
 
 - **Nombre:** Josías Orozco Rivera
