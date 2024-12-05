@@ -64,6 +64,22 @@ Además, se tendrá la opción de implementar una función interactiva al juego,
 2. **Ejecutar el programa**
    - Una vez que la compilación sea exitosa, puede ejecutar el juego (**.jar**) con el siguiente comando: `java -jar bin/CandyCrush.jar`
 
+### Dentro del juego
+
+- Una vez inicido el programa, se le mostrará un menú como el siguiente:
+
+  ``` Java
+    ¡Bienvenido al juego CandyCrush!
+      1. Empezar el videojuego   
+      2. Instrucciones
+      3. Créditos
+      4. Salir
+  ```
+
+  Usted deberá elegir alguna de las opciones, ingresando el número respectivo en la consola.
+
+- Si selecciona la opción **1** para empezar el videojuego, se le mostrará un tablero similar al siguiente:
+
 ## Créditos
 
 - **Nombre:** Josías Orozco Rivera
