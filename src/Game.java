@@ -61,7 +61,6 @@ public class Game {
   public void interactiveStart() {
     this.rows = 9;
     this.columns = 9;
-    this.matrix = new Candy[this.rows][this.columns];
     this.map = new Level(this.rows, this.columns);
     this.analyzer = new LevelAnalyzer(this.rows, this.columns);
   }

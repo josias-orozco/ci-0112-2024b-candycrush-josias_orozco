@@ -28,10 +28,34 @@ public class Level {
    * @param colums Recibe la cantidad de columnas de la matriz.
    */
   public Level(final int rows, final int colums) {
-    this.rows = rows;
-    this.columns = colums;
+    setRows(rows);
+    setColumns(colums);
     this.levelMap = new Candy[rows][colums];
     loadLevel();
+  }
+
+    /**
+   * Método setLevel permite definir el nivel de la clase Level.
+   * @param level Recibe una matriz.
+   */
+  public void setLevel(final Candy[][] level) {
+    this.levelMap = level;
+  }
+
+  /**
+   * Método setRows define la cantidad de filas del nivel.
+   * @param rows Recibe la cantidad de filas.
+   */
+  public void setRows(final int rows) {
+    this.rows = rows;
+  }
+
+  /**
+   * Método setColumns define la cantidad de columnas del nivel.
+   * @param columns Recibe la cantidad de columnas.
+   */
+  public void setColumns(final int columns) {
+    this.columns = columns;
   }
 
   /**
@@ -48,6 +72,14 @@ public class Level {
    */
   public int getColumns() {
     return this.columns;
+  }
+
+  /**
+   * Método getLevel devuelve la matriz del nivel.
+   * @return Matriz del nivel.
+   */
+  public Candy[][] getLevel() {
+    return this.levelMap;
   }
 
   /**
@@ -80,22 +112,6 @@ public class Level {
         this.levelMap[i][j] = candyAux;
       }
     }
-  }
-
-  /**
-   * Método getLevel devuelve la matriz del nivel.
-   * @return Matriz del nivel.
-   */
-  public Candy[][] getLevel() {
-    return this.levelMap;
-  }
-
-  /**
-   * Método setLevel permite definir el nivel de la clase Level.
-   * @param level Recibe una matriz.
-   */
-  public void setLevel(final Candy[][] level) {
-    this.levelMap = level;
   }
 
   /**
