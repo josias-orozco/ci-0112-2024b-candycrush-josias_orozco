@@ -38,11 +38,11 @@ public class Menu {
     int choice = 0;
     while (true) {
       System.out.println("""
-          ¡Bienvenido al juego CandyCrush!
-
-          1. Iniciar juego.
-          2. Créditos.
-          3. Salir
+      ¡Bienvenido al juego CandyCrush!
+        1. Empezar el videojuego
+        2. Instrucciones
+        3. Créditos
+        4. Salir
           """);
       System.out.println("Opción: ");
       choice = input.nextInt();
@@ -53,6 +53,8 @@ public class Menu {
           candyCrush.stop();
           break;
         case 2:
+          break;
+        case 3:
           System.out.println("""
               Autor: Josías Orozco Rivera C4I127
               Correo: josias.orozco@ucr.ac.cr
@@ -63,7 +65,7 @@ public class Menu {
           this.input.nextLine();
           this.input.nextLine();
           break;
-        case 3:
+        case 4:
           return;
         default:
           continue;
