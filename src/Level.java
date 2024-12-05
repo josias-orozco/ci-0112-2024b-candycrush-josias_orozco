@@ -89,12 +89,12 @@ public class Level {
   public void printMatrix() {
     System.out.print("  ");
     for (int c = 0; c < getColumns(); c++) {
-      System.out.printf("%2d", c + 1);
+      System.out.printf("%2d", c);
       System.out.print(" ");
     }
     System.out.println();
     for (int i = 0; i < getRows(); i++) {
-      System.out.print(i + 1 + " ");
+      System.out.print(i + " ");
       for (int j = 0; j < getColumns(); j++) {
         System.out.print(levelMap[i][j] + " ");
       }

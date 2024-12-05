@@ -100,9 +100,10 @@ public class Game {
   }
 
   /**
-   * Método run se encarga de ejecutar el juego.
+   * Método runInteractive se encarga de ejecutar el juego en su
+   * versión interactiva.
    */
-  public void run() {
+  public void runInteractive() {
 
     while (true) {
       fillCandy();
@@ -125,6 +126,11 @@ public class Game {
         System.out.println("Primer dulce (F, C): ");
 
         String coordRead = input.nextLine();
+
+        if (coordRead.equalsIgnoreCase("exit")) {
+          break;
+        }
+
         Scanner coordInput = new Scanner(coordRead);
 
         // Verifica la entrada.
@@ -133,28 +139,38 @@ public class Game {
 
           if (coordInput.hasNextInt()) {
             firstCandyY = coordInput.nextInt();
-            if (firstCandyY < map.getColumns() && firstCandyY >= 0
-            && firstCandyX < map.getRows() && firstCandyX >= 0) {
-              break;
-            } else {
+
+            if (firstCandyY >= map.getColumns() || firstCandyY < 0
+            || firstCandyX >= map.getRows() || firstCandyX < 0) {
+
               System.out.println("Las coordenadas son inválidas.");
               input.nextLine();
+              continue;
             }
+
           } else {
             System.out.println("Entrada inválida. Debes ingresar"
             + " dos números.");
             input.nextLine();
+            continue;
           }
         } else {
           System.out.println("Entrada inválida. Debes ingresar"
           + " dos números.");
           input.nextLine();
+          continue;
         }
         coordInput.close();
 
         // Segundo par de números.
         System.out.println("Segundo dulce (F, C): ");
+
         coordRead = input.nextLine();
+
+        if (coordRead.equalsIgnoreCase("exit")) {
+          break;
+        }
+
         coordInput = new Scanner(coordRead);
 
         // Verificar la segunda entrada.
@@ -163,37 +179,63 @@ public class Game {
 
           if (coordInput.hasNextInt()) {
             secondCandyY = coordInput.nextInt();
-            if (secondCandyY < map.getColumns() && secondCandyY >= 0
-            && secondCandyX < map.getRows() && secondCandyX >= 0) {
-              break;
-            } else {
+
+            if (secondCandyY >= map.getColumns() || secondCandyY < 0
+            || secondCandyX >= map.getRows() || secondCandyX < 0) {
+
               System.out.println("Las coordenadas son inválidas.");
               input.nextLine();
+              continue;
             }
+
           } else {
             System.out.println("Entrada inválida. Debes ingresar"
             + " dos números.");
             input.nextLine();
+            continue;
           }
         } else {
           System.out.println("Entrada inválida. Debes ingresar"
           + " dos números.");
           input.nextLine();
+          continue;
         }
         coordInput.close();
-      }
 
-      // Se almacena el state del mapa antes del swap.
-      Candy[][] stateSaver = map.getLevel();
-      swapCandy(firstCandyX, firstCandyY, secondCandyX,
-        secondCandyY, map.getLevel());
+        if (!isAdjacent(firstCandyX, firstCandyY, secondCandyX, secondCandyY)) {
+          System.out.println("El swap no es válido,"
+          + " la casilla no es adyacente.");
+          input.nextLine();
+          continue;
+        }
 
-      if (analyzer.analyzeLevel(this.rows, this.columns, this.map)) {
-        map.setLevel(stateSaver);
-      } else {
-        continue;
+        // Se almacena el state del mapa antes del swap.
+        swapCandy(firstCandyX, firstCandyY, secondCandyX,
+          secondCandyY, map.getLevel());
+
+        if (analyzer.analyzeLevel(this.rows, this.columns, this.map)) {
+          map.cleanConsole();
+          map.printMatrix();
+          System.out.print("El swap no tuvo efecto.");
+          try {
+            Thread.sleep(1000);
+          } catch (InterruptedException e) { }
+
+          swapCandy(secondCandyX, secondCandyY, firstCandyX,
+          firstCandyY, map.getLevel());
+        } else {
+          continue;
+        }
       }
     }
+  }
+
+  /**
+   * Método run se encarga de ejecutar el analizador a partir
+   * de un archivo txt.
+   */
+  public void run() {
+    analyzer.analyzeLevel(this.rows, this.columns, this.map);
   }
 
   /**
@@ -231,6 +273,32 @@ public class Game {
       }
     }
   }
+
+  // Verifica si un swap es adyacente.
+  private boolean isAdjacent(final int firstX, final int firstY,
+    final int secondX, final int secondY) {
+
+    int[][] coords = {
+      {-1, 0}, {1, 0}, {0, -1}, {0, 1}
+    };
+
+    boolean isValid = false;
+
+    for (int[] pos: coords) {
+      int x = pos[0];
+      int y = pos[1];
+
+      if (firstX + x >= 0 && firstX + x <= this.rows - 1 && firstY + y >= 0
+      && firstY + y <= this.columns - 1) {
+
+        if (firstX + x == secondX && firstY + y == secondY) {
+          isValid = true;
+        }
+      }
+    }
+    return isValid;
+  }
+
 
   private void swapCandy(final int firstX, final int firstY, final int secondX,
     final int secondY, final Candy[][] level) {

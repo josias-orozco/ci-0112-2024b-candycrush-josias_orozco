@@ -14,10 +14,10 @@ public final class Main {
    */
 
   public static void main(final String[] args) {
-    Game candycrush = new Game();
-    candycrush.interactiveStart();
-    candycrush.run();
-    candycrush.stop();
+    Menu menu = new Menu();
+    menu.start();
+    menu.run();
+    menu.close();
 
   }
   private Main() { }

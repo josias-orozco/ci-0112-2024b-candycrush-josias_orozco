@@ -63,6 +63,141 @@ public class Candy {
     return this.type;
   }
 
+  private String toEmoji() {
+    String emoji = "";
+    switch (this.color) {
+      case 1:
+        switch (this.type) {
+          case 'R':
+            emoji = "🔴";
+            break;
+          case 'V':
+            emoji = "🟥";
+            break;
+          case 'H':
+            emoji = "❤️‍🩹";
+            break;
+          case 'B':
+            emoji = "🍓";
+            break;
+          case 'W':
+            emoji = "🍁";
+            break;
+          default:
+            break;
+        }
+        break;
+      case 2:
+        switch (this.type) {
+          case 'R':
+            emoji = "🔵";
+            break;
+          case 'V':
+            emoji = "🟦";
+            break;
+          case 'H':
+            emoji = "💙";
+            break;
+          case 'B':
+            emoji = "🫐";
+            break;
+          case 'W':
+            emoji = "💎";
+            break;
+          default:
+            break;
+        }
+        break;
+      case 3:
+        switch (this.type) {
+          case 'R':
+            emoji = "🟡";
+            break;
+          case 'V':
+            emoji = "🟨";
+            break;
+          case 'H':
+            emoji = "💛";
+            break;
+          case 'B':
+            emoji = "🍋";
+            break;
+          case 'W':
+            emoji = "🌟";
+            break;
+          default:
+            break;
+        }
+        break;
+      case 4:
+        switch (this.type) {
+          case 'R':
+            emoji = "🟠";
+            break;
+          case 'V':
+            emoji = "🟧";
+            break;
+          case 'H':
+            emoji = "🧡";
+            break;
+          case 'B':
+            emoji = "🍊";
+            break;
+          case 'W':
+            emoji = "🎃";
+            break;
+          default:
+            break;
+        }
+        break;
+      case 5:
+        switch (this.type) {
+          case 'R':
+            emoji = "🟢";
+            break;
+          case 'V':
+            emoji = "🟩";
+            break;
+          case 'H':
+            emoji = "💚";
+            break;
+          case 'B':
+            emoji = "🍏";
+            break;
+          case 'W':
+            emoji = "🍀";
+            break;
+          default:
+            break;
+        }
+        break;
+      case 6:
+        switch (this.type) {
+          case 'R':
+            emoji = "🟣";
+            break;
+          case 'V':
+            emoji = "🟪";
+            break;
+          case 'H':
+            emoji = "💜";
+            break;
+          case 'B':
+            emoji = "🍇";
+            break;
+          case 'W':
+            emoji = "👾";
+            break;
+          default:
+            break;
+        }
+        break;
+      default:
+        emoji = "⚫";
+        break;
+    }
+    return emoji;
+  }
   /**
    * Método deleteCandy convierte el objeto en un contenedor vacío.
    */
@@ -85,12 +220,13 @@ public class Candy {
    */
   @Override
   public String toString() {
+    String emoji = toEmoji();
     String txt = "";
     if (!status) {
-      txt = txt + "--";
+      txt = txt + "⚫";
       return txt;
     } else {
-      txt = txt + this.type + this.color + "";
+      txt = txt + emoji + "";
       return txt;
     }
   }

@@ -391,7 +391,6 @@ public class LevelAnalyzer {
             flagMatches(oRow + x, oColumn + y, colorAux, typeAux, level);
         }
       }
-
   }
 
   // Encuentra Ts desde una posición.
