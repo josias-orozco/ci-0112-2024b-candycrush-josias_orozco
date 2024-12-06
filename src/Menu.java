@@ -68,7 +68,6 @@ public class Menu {
           cleanConsole();
           candyCrush.interactiveStart();
           candyCrush.runInteractive();
-          candyCrush.stop();
           break;
 
         case 2:

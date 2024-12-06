@@ -99,7 +99,7 @@ public class Candy {
             emoji = "💙";
             break;
           case 'B':
-            emoji = "🫐";
+            emoji = "🫐 ";
             break;
           case 'W':
             emoji = "💎";

@@ -168,6 +168,7 @@ public class Game {
         coordRead = input.nextLine();
 
         if (coordRead.equalsIgnoreCase("exit")) {
+          map.cleanConsole();
           break;
         }
 
