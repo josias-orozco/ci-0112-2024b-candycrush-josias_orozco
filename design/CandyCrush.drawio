@@ -130,7 +130,7 @@
         <mxCell id="sHZKEsyTN2WEap9vEkyN-36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-34">
           <mxGeometry y="110" width="240" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-37" value="+ Menu()&lt;div&gt;+ start(): void&lt;/div&gt;&lt;div&gt;+ run(): void&lt;/div&gt;&lt;div&gt;+ close(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-34">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-37" value="+ Menu()&lt;div&gt;+ start(): void&lt;/div&gt;&lt;div&gt;+ run(): void&lt;/div&gt;&lt;div&gt;+ close(): void&lt;/div&gt;&lt;div&gt;- cleanConsole(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-34">
           <mxGeometry y="118" width="240" height="82" as="geometry" />
         </mxCell>
         <mxCell id="sHZKEsyTN2WEap9vEkyN-38" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" edge="1" parent="1">
