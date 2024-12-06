@@ -75,7 +75,7 @@ public class Candy {
             emoji = "🟥";
             break;
           case 'H':
-            emoji = "❤️‍🩹";
+            emoji = "💔";
             break;
           case 'B':
             emoji = "🍓";
