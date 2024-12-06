@@ -1,69 +1,69 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" version="24.8.4">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" version="25.0.1">
   <diagram name="Page-1" id="_AG6z6HeNCys7pQM2hGC">
     <mxGraphModel dx="1434" dy="746" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-1" value="Candy&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-1" value="Candy&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
           <mxGeometry x="1240" y="160" width="200" height="280" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-2" value="- color: int&lt;div&gt;- type: char&lt;/div&gt;&lt;div&gt;- status: boolean&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-2" value="- color: int&lt;div&gt;- type: char&lt;/div&gt;&lt;div&gt;- status: boolean&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-1" vertex="1">
           <mxGeometry y="26" width="200" height="94" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="sHZKEsyTN2WEap9vEkyN-1" vertex="1">
           <mxGeometry y="120" width="200" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-4" value="+ Candy()&lt;div&gt;+ setColor(int): void&lt;/div&gt;&lt;div&gt;+ setType(char): void&lt;/div&gt;&lt;div&gt;+ getColor(): int&lt;/div&gt;&lt;div&gt;+ getType(): char&lt;/div&gt;&lt;div&gt;+ getStatus(): boolean&lt;/div&gt;&lt;div&gt;+ deleteCandy(): void&lt;/div&gt;&lt;div&gt;+ toString(): String&lt;/div&gt;&lt;div&gt;- toEmoji(): String&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-4" value="+ Candy()&lt;div&gt;+ setColor(int): void&lt;/div&gt;&lt;div&gt;+ setType(char): void&lt;/div&gt;&lt;div&gt;+ getColor(): int&lt;/div&gt;&lt;div&gt;+ getType(): char&lt;/div&gt;&lt;div&gt;+ getStatus(): boolean&lt;/div&gt;&lt;div&gt;+ deleteCandy(): void&lt;/div&gt;&lt;div&gt;+ toString(): String&lt;/div&gt;&lt;div&gt;- toEmoji(): String&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-1" vertex="1">
           <mxGeometry y="128" width="200" height="152" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-5" value="Level" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-5" value="Level" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
           <mxGeometry x="1240" y="540" width="200" height="300" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-6" value="- rows: int&lt;div&gt;- columns: int&lt;/div&gt;&lt;div&gt;- levelMap: Candy[][]&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-5">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-6" value="- rows: int&lt;div&gt;- columns: int&lt;/div&gt;&lt;div&gt;- levelMap: Candy[][]&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-5" vertex="1">
           <mxGeometry y="26" width="200" height="94" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-7" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-5">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-7" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="sHZKEsyTN2WEap9vEkyN-5" vertex="1">
           <mxGeometry y="120" width="200" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-8" value="+ Level(int,int)&lt;div&gt;+ setLevel(Candy[][]): void&lt;/div&gt;&lt;div&gt;+ setRows(int): void&lt;/div&gt;&lt;div&gt;+ setColumns(int): void&amp;nbsp;&lt;br&gt;&lt;div&gt;+ getRows(): int&lt;/div&gt;&lt;div&gt;+ getColumns(): int&lt;/div&gt;&lt;div&gt;+ getLevel(): Candy[][]&lt;/div&gt;&lt;div&gt;+ printMatrix(): void&lt;/div&gt;&lt;div&gt;- loadLevel(): void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ cleanConsole(): void&lt;/div&gt;&lt;div&gt;+ toString(): String&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-5">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-8" value="+ Level(int,int)&lt;div&gt;+ setLevel(Candy[][]): void&lt;/div&gt;&lt;div&gt;+ setRows(int): void&lt;/div&gt;&lt;div&gt;+ setColumns(int): void&amp;nbsp;&lt;br&gt;&lt;div&gt;+ getRows(): int&lt;/div&gt;&lt;div&gt;+ getColumns(): int&lt;/div&gt;&lt;div&gt;+ getLevel(): Candy[][]&lt;/div&gt;&lt;div&gt;+ printMatrix(): void&lt;/div&gt;&lt;div&gt;- loadLevel(): void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ cleanConsole(): void&lt;/div&gt;&lt;div&gt;+ toString(): String&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-5" vertex="1">
           <mxGeometry y="128" width="200" height="172" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-9" value="Game" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-9" value="Game" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
           <mxGeometry x="680" y="160" width="280" height="320" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-10" value="- rows: int&lt;div&gt;- columns: int&lt;/div&gt;&lt;div&gt;- matrix: Candy[][]&lt;/div&gt;&lt;div&gt;- analyzer: LevelAnalyzer&lt;/div&gt;&lt;div&gt;- candy: int[]&lt;/div&gt;&lt;div&gt;- map: Level&lt;/div&gt;&lt;div&gt;- random: Random&lt;/div&gt;&lt;div&gt;- input: Scanner&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-9">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-10" value="- rows: int&lt;div&gt;- columns: int&lt;/div&gt;&lt;div&gt;- matrix: Candy[][]&lt;/div&gt;&lt;div&gt;- analyzer: LevelAnalyzer&lt;/div&gt;&lt;div&gt;- candy: int[]&lt;/div&gt;&lt;div&gt;- map: Level&lt;/div&gt;&lt;div&gt;- random: Random&lt;/div&gt;&lt;div&gt;- input: Scanner&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-9" vertex="1">
           <mxGeometry y="26" width="280" height="134" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-11" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-9">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-11" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="sHZKEsyTN2WEap9vEkyN-9" vertex="1">
           <mxGeometry y="160" width="280" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-12" value="+ Game()&lt;div&gt;+ interactiveStart(): void&lt;/div&gt;&lt;div&gt;+ loadLevel(): void&lt;/div&gt;&lt;div&gt;+ run(): void&lt;/div&gt;&lt;div&gt;+ runInteractive(): void&lt;/div&gt;&lt;div&gt;+ isAdjacent(int, int, int, int)&lt;/div&gt;&lt;div&gt;+ fillCandy(): void&lt;/div&gt;&lt;div&gt;- fillCandyAux(Candy[][]): boolean&lt;/div&gt;&lt;div&gt;- swapCandy(int, int, int, int, Candy[][]): void&lt;/div&gt;&lt;div&gt;+ stop(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-9">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-12" value="+ Game()&lt;div&gt;+ interactiveStart(): void&lt;/div&gt;&lt;div&gt;+ loadLevel(): void&lt;/div&gt;&lt;div&gt;+ run(): void&lt;/div&gt;&lt;div&gt;+ runInteractive(): void&lt;/div&gt;&lt;div&gt;+ isAdjacent(int, int, int, int)&lt;/div&gt;&lt;div&gt;+ fillCandy(): void&lt;/div&gt;&lt;div&gt;- fillCandyAux(Candy[][]): boolean&lt;/div&gt;&lt;div&gt;- swapCandy(int, int, int, int, Candy[][]): void&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-9" vertex="1">
           <mxGeometry y="168" width="280" height="152" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-13" value="LevelAnalyzer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-13" value="LevelAnalyzer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
           <mxGeometry x="120" y="160" width="360" height="400" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-14" value="- matchMatrix: int[][]&lt;div&gt;- rowsAux: int&lt;/div&gt;&lt;div&gt;- columnsAux: int&lt;/div&gt;" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fillColor=default;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-13">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-14" value="- matchMatrix: int[][]&lt;div&gt;- rowsAux: int&lt;/div&gt;&lt;div&gt;- columnsAux: int&lt;/div&gt;" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fillColor=default;" parent="sHZKEsyTN2WEap9vEkyN-13" vertex="1">
           <mxGeometry y="26" width="360" height="54" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-15" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-13">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-15" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="sHZKEsyTN2WEap9vEkyN-13" vertex="1">
           <mxGeometry y="80" width="360" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-16" value="+ LevelAnalyzer(int, int)&lt;div&gt;+ analyzeLevel(int, int, Level): boolean&lt;/div&gt;&lt;div&gt;- analyzeAux(int, int, int, char, Candy[][]): boolean&lt;/div&gt;&lt;div&gt;- findBomb(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findVerticalBomb(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findHorizontalBomb(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- flagRight(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- flagDown(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- flagMatches(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- flagWrappedAux(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findTShape(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findLShape(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findStrip(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findVerticalStrip(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- findHorizontalStrip(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findRegular(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- findVerticalRegular(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findHorizontalRegular(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- removeFlags(Candy[][]): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- resetMatchMatrix(): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-13">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-16" value="+ LevelAnalyzer(int, int)&lt;div&gt;+ analyzeLevel(int, int, Level): boolean&lt;/div&gt;&lt;div&gt;- analyzeAux(int, int, int, char, Candy[][]): boolean&lt;/div&gt;&lt;div&gt;- findBomb(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findVerticalBomb(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findHorizontalBomb(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- flagRight(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- flagDown(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- flagMatches(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- flagWrappedAux(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findTShape(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findLShape(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findStrip(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findVerticalStrip(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- findHorizontalStrip(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findRegular(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- findVerticalRegular(&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- findHorizontalRegular(&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;int, int, int, char, Candy[][]): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- removeFlags(Candy[][]): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- resetMatchMatrix(): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-13" vertex="1">
           <mxGeometry y="88" width="360" height="312" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-17" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-17" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="1339.5" y="440" as="sourcePoint" />
             <mxPoint x="1339.5" y="540" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-18" value="1 . . n" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="sHZKEsyTN2WEap9vEkyN-17">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-18" value="1 . . n" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sHZKEsyTN2WEap9vEkyN-17" vertex="1" connectable="0">
           <mxGeometry x="-0.0199" y="1" relative="1" as="geometry">
             <mxPoint x="-1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-24" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-24" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="840" y="680" as="sourcePoint" />
             <mxPoint x="840" y="480" as="targetPoint" />
@@ -73,34 +73,34 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-25" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="sHZKEsyTN2WEap9vEkyN-24">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-25" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sHZKEsyTN2WEap9vEkyN-24" vertex="1" connectable="0">
           <mxGeometry x="0.2336" y="-4" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-28" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-28" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="480" y="320" as="sourcePoint" />
             <mxPoint x="680" y="319.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-29" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="sHZKEsyTN2WEap9vEkyN-28">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-29" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sHZKEsyTN2WEap9vEkyN-28" vertex="1" connectable="0">
           <mxGeometry x="-0.07" y="-1" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-30" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-30" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="1240" y="319.5" as="sourcePoint" />
             <mxPoint x="960" y="319.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-31" value="1 . . n" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="sHZKEsyTN2WEap9vEkyN-30">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-31" value="1 . . n" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sHZKEsyTN2WEap9vEkyN-30" vertex="1" connectable="0">
           <mxGeometry x="-0.0214" y="1" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-32" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-32" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="320" y="160" as="sourcePoint" />
             <mxPoint x="1320" y="160" as="targetPoint" />
@@ -110,7 +110,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-33" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-33" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="280" y="160" as="sourcePoint" />
             <mxPoint x="1440" y="680" as="targetPoint" />
@@ -121,19 +121,19 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-34" value="Menu" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-34" value="Menu" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
           <mxGeometry x="180" y="640" width="240" height="200" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-35" value="- input: Scanner&lt;div&gt;- candyCrush: Game&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-34">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-35" value="- input: Scanner&lt;div&gt;- candyCrush: Game&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-34" vertex="1">
           <mxGeometry y="26" width="240" height="84" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-34">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="sHZKEsyTN2WEap9vEkyN-34" vertex="1">
           <mxGeometry y="110" width="240" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-37" value="+ Menu()&lt;div&gt;+ start(): void&lt;/div&gt;&lt;div&gt;+ run(): void&lt;/div&gt;&lt;div&gt;+ close(): void&lt;/div&gt;&lt;div&gt;- cleanConsole(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="sHZKEsyTN2WEap9vEkyN-34">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-37" value="+ Menu()&lt;div&gt;+ start(): void&lt;/div&gt;&lt;div&gt;+ run(): void&lt;/div&gt;&lt;div&gt;+ close(): void&lt;/div&gt;&lt;div&gt;- cleanConsole(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="sHZKEsyTN2WEap9vEkyN-34" vertex="1">
           <mxGeometry y="118" width="240" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-38" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" edge="1" parent="1">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-38" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;" parent="1" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="800" y="480" as="sourcePoint" />
             <mxPoint x="420" y="760.5" as="targetPoint" />
@@ -143,7 +143,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sHZKEsyTN2WEap9vEkyN-41" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="sHZKEsyTN2WEap9vEkyN-38">
+        <mxCell id="sHZKEsyTN2WEap9vEkyN-41" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sHZKEsyTN2WEap9vEkyN-38" vertex="1" connectable="0">
           <mxGeometry x="0.4463" y="1" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
