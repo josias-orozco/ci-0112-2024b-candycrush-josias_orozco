@@ -324,12 +324,4 @@ public class Game {
 
     return hasEmptySpaces;
   }
-
-  /**
-   * Método stop se encarga de cerrar el objeto tipo Scanner.
-   */
-  public void stop() {
-    this.input.close();
-  }
 }
-
