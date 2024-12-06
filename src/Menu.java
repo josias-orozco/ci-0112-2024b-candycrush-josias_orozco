@@ -94,6 +94,9 @@ public class Menu {
 
             - Un match de 3 énicamente eliminará los caramelos (R: 🔴🔵🟡🟠🟢🟣).
 
+            - Para salir del juego en cualquier momento, escriba 'exit'
+              y presione ENTER.
+
             Presione ENTER para regresar al menú principal.
               """);
 
