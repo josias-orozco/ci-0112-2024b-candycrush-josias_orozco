@@ -81,6 +81,7 @@ Además, se tendrá la opción de implementar una función interactiva al juego,
 - Si selecciona la opción **1** para empezar el videojuego, se le mostrará un tablero similar al siguiente:
 
   ``` Java
+     
      🟠 🟢 🔴 🔴 🔵 🔴 🟢 🔵 🔵 
      🟡 🔵 🟡 🔵 🟠 🔴 🟠 🟢 🔴 
      🔴 🟢 🟢 🔴 🔵 🟡 🔴 🔵 🟢 
@@ -95,7 +96,29 @@ Además, se tendrá la opción de implementar una función interactiva al juego,
     Primer dulce (F, C):
   ```
 
-    Las columnas y filas estarán numeradas y usted deberá elegir dos coordenadas (adyacentes) para intercambiar. El objetivo del juego es crear tantas matches y combinaciones como sea posible.
+    Las columnas y filas estarán numeradas y usted deberá elegir dos coordenadas (adyacentes) para intercambiar. El objetivo del juego es crear tantas matches y combinaciones como sea posible. A continuación se muestran las instrucciones dentro del juego:
+
+    ``` Java
+    - El juego inicia generando caramelos aleatorios,
+      usted debera intercambiar posiciones (adyacentes) que
+      le permitan crear matches o elementos especiales.
+
+    - Para hacer un intercambio, ingrese las coordenadas de ambos
+      caramelos. El movimiento solo es valido si son adyacentes, es
+      decir, que esten próximos hacia arriba, abajo, izquierda o
+      derecha.
+
+    - Un match de 5 caramelos o más en dirección vertical u horizontal
+      creará una bomba de color (🍓🫐🍋🍊🍇).
+
+    - Un match de 4 caramelos o más en dirección vertical u horizontal
+      creara un elemento de rayas (V: 🟥🟦🟨🟧🟩🟪 o H:💔💙💛🧡💚💜).
+
+    - Un match en forma de L o T creará un elemento wrapped
+      (🍁💎🌟🎃🍀👾).
+
+    - Un match de 3 énicamente eliminará los caramelos (R:🔴🔵🟡🟠🟢🟣).
+  ```
 
 ## Créditos
 

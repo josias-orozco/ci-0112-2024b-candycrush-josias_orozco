@@ -84,10 +84,10 @@ public class Menu {
               derecha.
 
             - Un match de 5 caramelos o más en dirección vertical u horizontal
-            creará una bomba de color (🍓🫐🍋🍊🍇).
+              creará una bomba de color (🍓🫐🍋🍊🍇).
 
             - Un match de 4 caramelos o más en dirección vertical u horizontal
-            creara un elemento de rayas (V: 🟥🟦🟨🟧🟩🟪 o H:💔💙💛🧡💚💜).
+              creara un elemento de rayas (V: 🟥🟦🟨🟧🟩🟪 o H:💔💙💛🧡💚💜).
 
             - Un match en forma de L o T creará un elemento wrapped
               (🍁💎🌟🎃🍀👾).
