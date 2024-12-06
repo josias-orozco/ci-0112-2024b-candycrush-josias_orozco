@@ -134,7 +134,7 @@ public class Menu {
     /**
    * Método cleanConsole permite limpiar la salida estándar.
    */
-  public void cleanConsole() {
+  private void cleanConsole() {
     System.out.print("\033[H\033[2J");
     System.out.flush();
   }
