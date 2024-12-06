@@ -87,12 +87,12 @@ public class Menu {
               creará una bomba de color (🍓🫐🍋🍊🍇).
 
             - Un match de 4 caramelos o más en dirección vertical u horizontal
-              creara un elemento de rayas (V: 🟥🟦🟨🟧🟩🟪 o H:💔💙💛🧡💚💜).
+              creara un elemento de rayas (V: 🟥🟦🟨🟧🟩🟪 o H: 💔💙💛🧡💚💜).
 
             - Un match en forma de L o T creará un elemento wrapped
               (🍁💎🌟🎃🍀👾).
 
-            - Un match de 3 énicamente eliminará los caramelos (R:🔴🔵🟡🟠🟢🟣).
+            - Un match de 3 énicamente eliminará los caramelos (R: 🔴🔵🟡🟠🟢🟣).
 
             Presione ENTER para regresar al menú principal.
               """);
