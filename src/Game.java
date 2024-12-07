@@ -251,7 +251,7 @@ public class Game {
       // Llena los espacios vacíos de la primera hilera.
       for (int i = 0; i < this.columns; i++) {
         if (!map.getLevel()[0][i].getStatus()) {
-          int colorAux = candy[random.nextInt(5)];
+          int colorAux = candy[random.nextInt(6)];
           map.getLevel()[0][i] = new Candy(colorAux, 'R');
         }
       }
